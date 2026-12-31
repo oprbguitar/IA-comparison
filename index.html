@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IA Comparison Atlas — Evolución y Comparador de Modelos de IA (2022–2026)</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d6e5c'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='14' fill='white'%3EIA%3C/text%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Mapa interactivo y comparador cronológico de modelos de inteligencia artificial: OpenAI, Claude, Gemini, DeepSeek, Qwen, Mistral y Hugging Face open-source desde 2022 hasta 2026."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    /* EOS §4: Aplicar tema y estado del menú antes del primer pintado sin parpadeos */
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('ia-atlas-theme');
+        if (savedTheme && ['light', 'dark', 'contrast-light', 'contrast-dark'].indexOf(savedTheme) !== -1) {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        var savedNav = localStorage.getItem('ia-atlas-sidebar');
+        if (savedNav === 'compact') {
+          document.documentElement.setAttribute('data-sidebar', 'compact');
+        }
+      } catch (e) {
+        /* Modo privado: usa valores por defecto */
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/shell.css" />
+  <link rel="stylesheet" href="./src/styles/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <div class="app-shell">
+    <!-- Cabecera superior -->
+    <header class="app-header" role="banner">
+      <div class="header-left">
+        <button
+          id="btn-menu-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Alternar menú lateral"
+          aria-expanded="false"
+          aria-controls="app-sidebar"
+          title="Alternar menú (M)"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <a href="#timeline" class="brand-lockup" data-nav="timeline">
+          <span class="brand-mark" aria-hidden="true">IA</span>
+          <span class="brand-text">
+            <strong>IA Atlas</strong>
+            <small>2022–2026</small>
+          </span>
+        </a>
+      </div>
+
+      <div class="header-search">
+        <label class="sr-only" for="global-search">Buscar modelo, laboratorio o capacidad</label>
+        <input
+          id="global-search"
+          type="search"
+          placeholder="Buscar o3, Astra 6.3, Opus 5.6, DeepSeek, Qwen..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="header-actions">
+        <label class="sr-only" for="theme-select">Tema visual</label>
+        <select id="theme-select" class="theme-select" aria-label="Seleccionar tema visual">
+          <option value="light">Tema Claro</option>
+          <option value="dark">Tema Oscuro</option>
+          <option value="contrast-light">Alto Contraste Claro</option>
+          <option value="contrast-dark">Alto Contraste Oscuro</option>
+        </select>
+
+        <button
+          id="btn-open-guide"
+          class="btn-ghost header-guide-btn"
+          type="button"
+          aria-haspopup="dialog"
+          title="Abrir guía de esta sección"
+        >
+          <span aria-hidden="true">?</span>
+          <span class="hide-mobile">Guía</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Backdrop para cajón móvil -->
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+    <!-- Menú lateral plegable / cajón móvil -->
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Navegación principal">
+      <div class="sidebar-scroll">
+        <nav id="sidebar-nav" class="sidebar-nav"></nav>
+      </div>
+      <div class="sidebar-footer" id="sidebar-footer"></div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main id="main-content" class="app-main" tabindex="-1">
+      <div id="view-root" class="view-container"></div>
+    </main>
+
+    <!-- Barra inferior móvil (4 destinos principales · EOS R2) -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Navegación móvil rápida"></nav>
+  </div>
+
+  <!-- Modal de Guía Contextual (EOS R4) -->
+  <div id="guide-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="guide-modal-title">Guía de uso</h2>
+        <button id="btn-close-guide" class="icon-btn" type="button" aria-label="Cerrar guía">✕</button>
+      </div>
+      <div id="guide-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Detalle de Modelo -->
+  <div id="model-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="model-modal-title" hidden>
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <div id="model-modal-title" class="modal-title-group"></div>
+        <button id="btn-close-model" class="icon-btn" type="button" aria-label="Cerrar detalle del modelo">✕</button>
+      </div>
+      <div id="model-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
