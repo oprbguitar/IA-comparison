@@ -127,8 +127,8 @@ export function renderTimelineView(state) {
             </div>
 
             <div class="model-card-actions">
-              <button class="btn-secondary" type="button" data-open-model="${m.id}">Ver ficha completa</button>
-              <button class="btn-primary" type="button" data-compare-model="${m.id}">Comparar VS</button>
+              <button class="btn-secondary" type="button" data-open-model="${m.id}">Ver ficha</button>
+              <button class="btn-primary" type="button" data-select-explorer="${m.id}">Ver rivales →</button>
             </div>
           </article>
         `
