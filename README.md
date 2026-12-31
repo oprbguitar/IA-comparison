@@ -55,11 +55,22 @@ flowchart LR
 
 | Vista | Qué permite hacer |
 |---|---|
-| **Línea de Tiempo** | Filtrar 22 modelos por fase (2022–2026), región (EE.UU., China, Europa), licencia (Open Source / HF), ejecución local y razonamiento, con fichas completas y logotipos SVG de cada laboratorio. |
-| **Comparador VS** | Enfrentar cualquier par de modelos lado a lado con barras comparativas en 5 ejes (lógica, control de alucinaciones, código full-stack, ciencia/laboratorio y autonomía) + duelos rápidos precargados. |
-| **Especial OpenAI o3** | Recorrer el ciclo de vida de o3 (lanzamiento Abr 2025 → retiro ChatGPT Ago 2026 → apagado API Dic 2026) y contrastarlo contra sus rivales de 2025 y contra el open-source local actual. |
-| **Casos Reales** | Evaluar qué pueden construir realmente los modelos en: **Web Landing Full-Stack + BD en tiempo real**, **Diseño y alineación de BD**, **Papers científicos y datos de laboratorio** y **Análisis económico**. |
-| **Documentación & EOS** | Transparencia de evidencia (EOS §6), estadísticas de Hugging Face 2026 y galería de ecosistemas. |
+| **Explorar Modelo (1 clic)** | Eliges **un solo modelo** (ej. *Claude Opus 5.0*, *Gemini 2.5 Pro*, *PaLM 2*, *OpenAI o3*, *Qwen 4*) y automáticamente se despliega su radiografía, si es **multimodal o especializado**, sus **pesos descargables en PC** (FP16 sin comprimir vs Q4 comprimido en GB y hardware requerido), **los rivales que compitieron en su época** y **los modelos actuales (Dic 2026) que ya lo igualan o sobrepasan**. |
+| **Por Habilidad** | Filtra automáticamente los mejores modelos por **Habilidad Analítica**, **Programación Full-Stack/BD**, **Multimodal (Visión/Audio/Video/3D)**, **Ciencia/Lab/Economía**, **Descargables en PC** y **Agentes**, con filtros rápidos de PC local y multimodalidad. |
+| **Cuadros por Familia** | Matriz cronológica **OpenAI vs Claude/Opus vs Gemini vs Open Source** por época y linajes completos (`GPT-3.5 → Astra 6.3`, `Claude 2 → Opus 5.6`, `PaLM 2 → Gemini 4`). En celular se adapta a tarjetas sin scroll incómodo. |
+| **Fases & Catálogo** | Explorador completo de las 5 fases históricas (2022–2026) con filtros por región (EE.UU., China, Europa), Open Source / HF y búsqueda global. |
+| **Casos Reales y EOS** | Evaluación en desarrollo Full-Stack + BD en tiempo real, ciencia/laboratorio, economía y documentación de evidencia EOS 4.5.0. |
+
+### Referencia Rápida: Modelos Open-Weight Descargables en PC (Pesos y Compresión)
+
+| Modelo Open-Weight | Parámetros | Sin Comprimir (FP16) | Comprimido (GGUF Q4) | Hardware PC Recomendado |
+|---|---|---:|---:|---|
+| **Gemma 4 (4B / 12B / 27B)** | 4B – 27B | 8 – 54 GB | **2.8 – 17 GB** | Laptop 8–16 GB RAM o GPU 24 GB |
+| **Mistral 5 Nano / Flash** | Compactos EU | 16 – 36 GB | **6 – 18 GB** | Laptop / GPU 8–24 GB |
+| **Qwen4-35B-A3B (MoE)** | 35B (3B activos) | ~70 GB | **~20–22 GB** | GPU 24 GB (RTX 4090/5090) o Mac 32 GB |
+| **DeepSeek-R1 Destilados** | 14B / 32B | 28 – 65 GB | **9 – 20 GB** | PC 16–24 GB VRAM |
+| **Llama 4 Scout (MoE)** | 109B (17B activos) | ~218 GB | **~62 GB** | Mac Studio 96–128 GB o 2×GPU |
+| **DeepSeek V4.1 Flash (MoE)** | 284B (13B activos) | ~568 GB | **~150–165 GB** | Mac Studio 192 GB / Servidor GPU |
 
 ---
 

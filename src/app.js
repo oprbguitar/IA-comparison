@@ -1,7 +1,8 @@
 import { AI_MODELS } from './data/models.js';
 import { renderLogo } from './data/logos.js';
+import { renderModelExplorerView } from './components/modelExplorerView.js';
+import { renderSkillsView } from './components/skillsView.js';
 import { renderTimelineView, renderMetricBar } from './components/timelineView.js';
-import { renderComparatorView } from './components/comparatorView.js';
 import { renderO3SpotlightView } from './components/o3SpotlightView.js';
 import { renderScenariosView } from './components/scenariosView.js';
 import { renderDocsView } from './components/docsView.js';
@@ -12,34 +13,35 @@ import { renderDocsView } from './components/docsView.js';
  */
 const NAV_ITEMS = [
   {
-    id: 'timeline',
-    label: 'Línea de Tiempo',
-    shortLabel: 'Fases',
+    id: 'explorer',
+    label: 'Explorar Modelo',
+    shortLabel: 'Explorar',
     group: 'Descubrir',
+    badge: '1 clic',
     mobilePrimary: true,
-    icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="12" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 15.5 11M15.5 13l-7 3.5"/></svg>`,
+    icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>`,
     guide: {
-      title: 'Guía: Línea de Tiempo (2022–2026)',
+      title: 'Guía: Explorador Automático por Modelo',
       steps: [
-        'Usa las pestañas de fases arriba para viajar desde GPT-4 (2023) hasta GPT-6.3 Astra, Claude Opus 5.6 y Gemini 4 (Dic 2026).',
-        'Filtra por región (EE.UU., China, Europa) o por tipo (Open Source / HF, Ejecutable Local, Solo Razonamiento).',
-        'Pulsa "Ver ficha completa" para ver alucinaciones y ejemplos de desarrollo, o "Comparar VS" para llevar ese modelo directo a un duelo.'
+        'Filtra por empresa (Google, OpenAI, Anthropic, DeepSeek, Qwen, Mistral...) y toca un solo modelo (por ejemplo Claude Opus 5.0 o Gemini 2.5 Pro).',
+        'Automáticamente se desplegará su ficha completa, si es multimodal o especializado, su peso en GB si es descargable en PC (comprimido Q4 vs sin comprimir FP16), los rivales que compitieron en su época y los modelos actuales (Dic 2026) que ya lo igualan o sobrepasan.',
+        'Toca "Explorar este modelo →" en cualquier rival o sucesor para seguir navegando la historia.'
       ]
     }
   },
   {
-    id: 'comparator',
-    label: 'Comparador VS',
-    shortLabel: 'Duelo VS',
-    group: 'Entender',
+    id: 'skills',
+    label: 'Por Habilidad',
+    shortLabel: 'Habilidad',
+    group: 'Descubrir',
     mobilePrimary: true,
-    icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>`,
+    icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
     guide: {
-      title: 'Guía: Comparador Interactivo VS',
+      title: 'Guía: Modelos por Tipo de Habilidad',
       steps: [
-        'Elige cualquiera de los duelos rápidos (por ejemplo "o3 vs Qwen 4 Local") o selecciona libremente Modelo A y Modelo B.',
-        'Las barras comparan 5 ejes: Análisis lógico, Control de alucinaciones, Código Full-Stack, Ciencia/Lab y Autonomía.',
-        'Debajo verás qué tenía en desarrollo cada uno y qué puede construir en proyectos reales.'
+        'Selecciona una habilidad (Analítica, Programación, Multimodal, Ciencia/Economía, Local en PC o Agentes).',
+        'Activa los filtros rápidos para ver solo modelos descargables en PC (con su peso comprimido en GB) o solo multimodales.',
+        'Pulsa "Ver rivales →" en cualquier fila para abrir su radiografía completa.'
       ]
     }
   },
@@ -48,14 +50,28 @@ const NAV_ITEMS = [
     label: 'Cuadros por Familia',
     shortLabel: 'Cuadros',
     group: 'Entender',
-    badge: '2022–26',
     mobilePrimary: true,
     icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`,
     guide: {
       title: 'Guía: Cuadros Comparativos por Familia',
       steps: [
-        'Usa las pestañas superiores para alternar entre el Cuadro Maestro por Época (OpenAI vs Claude/Opus vs Gemini vs Open Source), el Linaje completo de OpenAI, el Linaje completo de Claude/Opus y la referencia OpenAI o3 vs Open Source 2026.',
-        'En escritorio verás la matriz completa en columnas; en celular cada fila se adapta automáticamente a tarjeta comparativa.'
+        'Alterna entre el Cuadro Maestro por Época (OpenAI vs Claude/Opus vs Gemini vs Open Source), el Linaje OpenAI, el Linaje Claude/Opus y la referencia o3 vs Open Source 2026.',
+        'En celular cada fila se convierte en tarjeta comparativa sin scroll horizontal.'
+      ]
+    }
+  },
+  {
+    id: 'timeline',
+    label: 'Fases & Catálogo',
+    shortLabel: 'Fases',
+    group: 'Entender',
+    mobilePrimary: true,
+    icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="12" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 15.5 11M15.5 13l-7 3.5"/></svg>`,
+    guide: {
+      title: 'Guía: Fases y Catálogo Completo',
+      steps: [
+        'Explora las 5 fases históricas (2022–2026) o usa la barra de búsqueda superior para encontrar cualquier modelo.',
+        'Filtra por región (EE.UU., China, Europa), Open Source / HF o Ejecutable Local.'
       ]
     }
   },
@@ -64,13 +80,12 @@ const NAV_ITEMS = [
     label: 'Casos Reales',
     shortLabel: 'Casos',
     group: 'Construir',
-    mobilePrimary: true,
     icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>`,
     guide: {
       title: 'Guía: Casos Reales de Desarrollo y Ciencia',
       steps: [
         'Alterna entre Programación Full-Stack, Diseño de Bases de Datos, Ciencia/Laboratorio y Análisis Económico.',
-        'Observa cómo evolucionó la capacidad real entre 2023, 2025 (era o3) y diciembre 2026 en nube y local.'
+        'Observa cómo evolucionó la capacidad real entre 2023, 2025 y diciembre 2026.'
       ]
     }
   },
@@ -92,13 +107,16 @@ const NAV_ITEMS = [
 ];
 
 const state = {
-  route: 'timeline',
+  route: 'explorer',
+  explorerFamily: 'Todas',
+  selectedExplorerModel: 'claude-opus-5-0',
+  selectedSkill: 'analytic',
+  skillOnlyPc: false,
+  skillOnlyMultimodal: false,
   selectedEra: 'all',
   regionFilter: 'all',
   licenseFilter: 'all',
   searchQuery: '',
-  compareA: 'openai-o3',
-  compareB: 'qwen-4-ecosystem',
   selectedScenario: 'fullstack-realtime',
   familyTab: 'matrix',
   drawerOpen: false
@@ -179,13 +197,7 @@ function renderNavigation() {
 
   const docsItem = NAV_ITEMS.find((i) => i.id === 'docs');
   els.sidebarFooter.innerHTML = `
-    <button
-      class="nav-item"
-      type="button"
-      data-action="open-guide"
-      title="Guía de la sección"
-      aria-label="Guía de la sección"
-    >
+    <button class="nav-item" type="button" data-action="open-guide" title="Guía de la sección" aria-label="Guía de la sección">
       <span class="nav-item-icon">❓</span>
       <span class="nav-item-label">Guía</span>
     </button>
@@ -221,11 +233,14 @@ function renderNavigation() {
 function renderView() {
   let html = '';
   switch (state.route) {
-    case 'comparator':
-      html = renderComparatorView(state);
+    case 'skills':
+      html = renderSkillsView(state);
       break;
     case 'o3-spotlight':
       html = renderO3SpotlightView(state);
+      break;
+    case 'timeline':
+      html = renderTimelineView(state);
       break;
     case 'scenarios':
       html = renderScenariosView(state);
@@ -233,9 +248,9 @@ function renderView() {
     case 'docs':
       html = renderDocsView();
       break;
-    case 'timeline':
+    case 'explorer':
     default:
-      html = renderTimelineView(state);
+      html = renderModelExplorerView(state);
       break;
   }
   els.viewRoot.innerHTML = html;
@@ -260,7 +275,7 @@ function openGuideModal() {
       ${item.guide.steps.map((s) => `<li>${s}</li>`).join('')}
     </ol>
     <p style="margin-top:16px;font-size:12.5px;color:var(--color-muted-text)">
-      Atajo de teclado: pulsa <code>Escape</code> para cerrar ventanas o cajones. Puedes cambiar el tema (incluyendo Alto Contraste) en la cabecera superior.
+      Pulsa <code>Escape</code> para cerrar ventanas o cajones. Puedes cambiar entre 4 temas (incluyendo Alto Contraste) en la cabecera superior.
     </p>
   `;
   els.guideModal.hidden = false;
@@ -272,24 +287,25 @@ function openModelModal(modelId) {
   els.modelTitle.innerHTML = `${renderLogo(m.logoKey, 36)}<div><h2>${m.name}</h2><div class="model-provider-line">${m.provider} · ${m.regionLabel} · ${m.releaseDate}</div></div>`;
   els.modelBody.innerHTML = `
     <div class="badge-row" style="margin-bottom:14px">
-      <span class="tag ${m.licenseType === 'open-weight' ? 'tag-open' : 'tag-prop'}">${m.licenseLabel}</span>
+      <span class="tag ${m.modality.isMultimodal ? 'tag-prop' : 'tag-region'}">${m.modality.label}</span>
+      <span class="tag ${m.pcDownload.available ? 'tag-open' : 'tag-region'}">${m.pcDownload.available ? 'Descargable en PC' : 'Solo Nube'}</span>
       <span class="tag tag-region">Alucinación: ${m.hallucinationLevel}</span>
-      <span class="tag tag-region">Duración fase: ${m.phaseDuration}</span>
     </div>
 
     <div class="detail-section">
-      <h4>Qué tenía en desarrollo / salto técnico</h4>
-      <p class="model-summary">${m.inDevelopmentSummary}</p>
-    </div>
-
-    <div class="detail-section">
-      <h4>Resumen de capacidades</h4>
+      <h4>Qué hizo en su época / Qué hace hoy</h4>
       <p class="model-summary">${m.capabilitySummary}</p>
+      <p class="model-summary" style="margin-top:6px;color:var(--color-muted-text)">${m.whatItDoesNow || ''}</p>
     </div>
 
     <div class="detail-section">
-      <h4>Competencia en su momento</h4>
-      <p class="model-summary">${m.contemporaries}</p>
+      <h4>Descarga en PC, Pesos y Compresión</h4>
+      <p class="model-summary">
+        <strong>Parámetros:</strong> ${m.pcDownload.params}<br/>
+        <strong>Sin comprimir (FP16):</strong> ${m.pcDownload.fp16Size}<br/>
+        <strong>Comprimido (Q4/Q8):</strong> ${m.pcDownload.compressedQ4Size}<br/>
+        <strong>Hardware:</strong> ${m.pcDownload.hardware}
+      </p>
     </div>
 
     <div class="detail-section">
@@ -303,28 +319,8 @@ function openModelModal(modelId) {
       </div>
     </div>
 
-    <div class="detail-section">
-      <h4>Programación: BD, alineación y web full-stack</h4>
-      <p class="model-summary">${m.realWorldCapabilities.programming}</p>
-    </div>
-
-    <div class="detail-section">
-      <h4>Documentos científicos, económicos y laboratorio</h4>
-      <p class="model-summary">${m.realWorldCapabilities.scienceAndDocs}</p>
-    </div>
-
-    <div class="detail-section">
-      <h4>Especificaciones y despliegue</h4>
-      <div class="model-date-line">
-        <span>Contexto: ${m.specs.context}</span>
-        <span>Costo/VRAM: ${m.specs.costOrVram}</span>
-        <span>Local: ${m.localNote}</span>
-      </div>
-    </div>
-
     <div style="display:flex;gap:10px;margin-top:16px">
-      <button class="btn-primary" type="button" data-compare-model="${m.id}">Llevar al Comparador VS</button>
-      <button class="btn-secondary" type="button" data-duel-pair="openai-o3|${m.id}">Comparar contra OpenAI o3</button>
+      <button class="btn-primary" type="button" data-select-explorer="${m.id}">Abrir en Explorador (Ver rivales y sucesores)</button>
     </div>
   `;
   els.modelModal.hidden = false;
@@ -370,8 +366,52 @@ function initEvents() {
   });
 
   document.addEventListener('click', (e) => {
-    const target = e.target.closest('[data-nav],[data-era],[data-region],[data-license],[data-open-model],[data-compare-model],[data-preset-a],[data-duel-pair],[data-scenario],[data-family-tab],[data-action]');
+    const target = e.target.closest(
+      '[data-nav],[data-explorer-family],[data-select-explorer],[data-skill-id],[data-skill-toggle],[data-era],[data-region],[data-license],[data-open-model],[data-compare-model],[data-duel-pair],[data-scenario],[data-family-tab],[data-action]'
+    );
     if (!target) return;
+
+    if (target.dataset.explorerFamily) {
+      state.explorerFamily = target.dataset.explorerFamily;
+      const list =
+        state.explorerFamily === 'Todas'
+          ? AI_MODELS
+          : AI_MODELS.filter((m) => m.family === state.explorerFamily);
+      if (list.length && !list.some((m) => m.id === state.selectedExplorerModel)) {
+        state.selectedExplorerModel = list[0].id;
+      }
+      renderView();
+      return;
+    }
+
+    if (target.dataset.selectExplorer) {
+      els.modelModal.hidden = true;
+      state.selectedExplorerModel = target.dataset.selectExplorer;
+      const chosen = AI_MODELS.find((m) => m.id === state.selectedExplorerModel);
+      if (chosen && state.explorerFamily !== 'Todas' && state.explorerFamily !== chosen.family) {
+        state.explorerFamily = 'Todas';
+      }
+      navigate('explorer');
+      return;
+    }
+
+    if (target.dataset.skillId) {
+      state.selectedSkill = target.dataset.skillId;
+      renderView();
+      return;
+    }
+
+    if (target.dataset.skillToggle === 'pc') {
+      state.skillOnlyPc = !state.skillOnlyPc;
+      renderView();
+      return;
+    }
+
+    if (target.dataset.skillToggle === 'multimodal') {
+      state.skillOnlyMultimodal = !state.skillOnlyMultimodal;
+      renderView();
+      return;
+    }
 
     if (target.dataset.familyTab) {
       state.familyTab = target.dataset.familyTab;
@@ -414,44 +454,16 @@ function initEvents() {
       return;
     }
 
-    if (target.dataset.compareModel) {
+    if (target.dataset.compareModel || target.dataset.duelPair) {
       els.modelModal.hidden = true;
-      state.compareB = target.dataset.compareModel;
-      if (state.compareA === state.compareB) {
-        state.compareA = state.compareB === 'openai-o3' ? 'qwen-4-ecosystem' : 'openai-o3';
-      }
-      navigate('comparator');
-      return;
-    }
-
-    if (target.dataset.presetA && target.dataset.presetB) {
-      state.compareA = target.dataset.presetA;
-      state.compareB = target.dataset.presetB;
-      renderView();
-      return;
-    }
-
-    if (target.dataset.duelPair) {
-      els.modelModal.hidden = true;
-      const [a, b] = target.dataset.duelPair.split('|');
-      state.compareA = a;
-      state.compareB = b;
-      navigate('comparator');
+      const id = target.dataset.compareModel || target.dataset.duelPair.split('|')[0];
+      state.selectedExplorerModel = id;
+      navigate('explorer');
       return;
     }
 
     if (target.dataset.scenario) {
       state.selectedScenario = target.dataset.scenario;
-      renderView();
-    }
-  });
-
-  document.addEventListener('change', (e) => {
-    if (e.target.id === 'select-model-a') {
-      state.compareA = e.target.value;
-      renderView();
-    } else if (e.target.id === 'select-model-b') {
-      state.compareB = e.target.value;
       renderView();
     }
   });

@@ -37,8 +37,8 @@ const ERA_MATRIX_ROWS = [
     era: 'Fase 4 · 2025–2026',
     subtitle: 'Agentes y Convergencia (~13 meses)',
     openai: { id: 'gpt-5-family', note: 'GPT-5 (Ago 25) → GPT-5.6 Sol/Terra (Jul 26). Retiro o3.' },
-    claude: { id: 'claude-opus-4', note: 'Claude Opus 4 & Sonnet 4 (May 25). Agentes sostenidos.' },
-    gemini: { id: 'gemini-2-5-pro', note: 'Gemini 3 / 3.1 Pro (Nov 25 – Feb 26).' },
+    claude: { id: 'claude-opus-5-0', note: 'Claude Opus 4 (May 25) → Opus 5.0 / 5.5 (2026).' },
+    gemini: { id: 'gemini-3-pro', note: 'Gemini 3 / 3.1 Pro & 3.8 Flash (Nov 25 – Oct 26).' },
     open: { id: 'deepseek-v4', note: 'DeepSeek V4 (Abr 26) · Llama 4 · Qwen 3.5.' }
   },
   {
@@ -151,6 +151,7 @@ export function renderO3SpotlightView(state = {}) {
     'claude-3-5-sonnet',
     'claude-3-7-sonnet',
     'claude-opus-4',
+    'claude-opus-5-0',
     'claude-opus-5-6'
   ]
     .map(getModel)
