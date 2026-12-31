@@ -3,19 +3,19 @@ import { renderLogo } from '../data/logos.js';
 
 const PRESET_DUELS = [
   {
-    label: 'o3 (2025) vs DeepSeek-R1 (2025)',
-    a: 'openai-o3',
-    b: 'deepseek-r1'
-  },
-  {
-    label: 'o3 (2025) vs Qwen 4 Local (Dic 2026)',
-    a: 'openai-o3',
-    b: 'qwen-4-ecosystem'
+    label: 'Claude 3 Opus vs Opus 5.6',
+    a: 'claude-3-opus',
+    b: 'claude-opus-5-6'
   },
   {
     label: 'GPT-6.3 Astra vs Claude Opus 5.6',
     a: 'gpt-6-3-astra',
     b: 'claude-opus-5-6'
+  },
+  {
+    label: 'o3 (2025) vs Qwen 4 Local (2026)',
+    a: 'openai-o3',
+    b: 'qwen-4-ecosystem'
   },
   {
     label: 'Gemini 4 Carbon vs DeepSeek V4.1',
@@ -102,10 +102,12 @@ export function renderComparatorView(state) {
           </div>
           <div class="vs-dual-track">
             <div class="vs-bar-side side-a">
+              <span class="vs-side-tag">A</span>
               <div class="metric-track"><div class="metric-fill" style="width:${modelA.metrics[item.key]}%"></div></div>
               <span class="metric-val">${modelA.metrics[item.key]}</span>
             </div>
             <div class="vs-bar-side side-b">
+              <span class="vs-side-tag">B</span>
               <div class="metric-track"><div class="metric-fill" style="width:${modelB.metrics[item.key]}%"></div></div>
               <span class="metric-val">${modelB.metrics[item.key]}</span>
             </div>

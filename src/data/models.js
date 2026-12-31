@@ -8,6 +8,43 @@
 export const AI_MODELS = [
   // ===================== FASE 1 (2022–2024) =====================
   {
+    id: 'gpt-3-5-turbo',
+    name: 'GPT-3.5 Turbo (ChatGPT)',
+    provider: 'OpenAI',
+    logoKey: 'openai',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'proprietary',
+    licenseLabel: 'Propietario',
+    localRunnable: false,
+    localNote: 'Solo nube',
+    eraId: 'era-1',
+    releaseDate: '30 Nov 2022',
+    phaseDuration: '~4 meses antes de GPT-4',
+    status: 'Retirado',
+    isReasoning: false,
+    inDevelopmentSummary: 'Ajuste por RLHF sobre GPT-3 que convirtió los LLM en una interfaz conversacional masiva.',
+    capabilitySummary: 'El modelo que desató la era moderna de la IA: rápido y fluido en conversación y borradores, pero con alta tasa de alucinación y lógica limitada.',
+    contemporaries: 'Inauguró la carrera comercial; Google aún operaba con LaMDA/PaLM y Anthropic preparaba Claude 1.',
+    hallucinationLevel: 'Alta',
+    metrics: {
+      logicReasoning: 42,
+      hallucinationControl: 38,
+      codingFullstack: 44,
+      scientificAnalysis: 40,
+      agenticAutonomy: 24
+    },
+    realWorldCapabilities: {
+      programming: 'Generaba fragmentos de HTML/JS/Python y explicaba sintaxis, pero rompía proyectos multi-archivo.',
+      scienceAndDocs: 'Resúmenes breves; inventaba citas y fallaba frecuentemente en cálculos o datos de laboratorio.'
+    },
+    specs: {
+      context: '4K → 16K',
+      costOrVram: '$0.50 – $2 por 1M tokens',
+      ecosystem: 'Propietario · OpenAI'
+    }
+  },
+  {
     id: 'gpt-4-classic',
     name: 'GPT-4 (Clásico)',
     provider: 'OpenAI',
@@ -157,6 +194,43 @@ export const AI_MODELS = [
   },
 
   // ===================== FASE 2 (2024) =====================
+  {
+    id: 'claude-3-opus',
+    name: 'Claude 3 Opus',
+    provider: 'Anthropic',
+    logoKey: 'anthropic',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'proprietary',
+    licenseLabel: 'Propietario',
+    localRunnable: false,
+    localNote: 'Solo nube',
+    eraId: 'era-2',
+    releaseDate: '4 Mar 2024',
+    phaseDuration: '~3.5 meses hasta Claude 3.5 Sonnet',
+    status: 'Retirado',
+    isReasoning: false,
+    inDevelopmentSummary: 'Primer modelo de la familia Opus: inauguró la escala Haiku / Sonnet / Opus y superó por primera vez a GPT-4 clásico en evaluación humana.',
+    capabilitySummary: 'Brilló por su profundidad de escritura, comprensión matizada y análisis de documentos largos con menos alucinaciones que GPT-4, aunque lento y costoso ($15/$75).',
+    contemporaries: 'Destronó a GPT-4 Turbo en primavera 2024 y compitió contra Gemini 1.5 Pro; muy por delante de Llama 2 y Mistral en ese trimestre.',
+    hallucinationLevel: 'Baja-Media',
+    metrics: {
+      logicReasoning: 71,
+      hallucinationControl: 74,
+      codingFullstack: 71,
+      scientificAnalysis: 73,
+      agenticAutonomy: 56
+    },
+    realWorldCapabilities: {
+      programming: 'Generaba arquitectura limpia y explicaba código complejo, aunque luego 3.5 Sonnet lo superó en velocidad y precisión de código.',
+      scienceAndDocs: 'Gran lector de papers científicos, literatura y reportes económicos con tono riguroso.'
+    },
+    specs: {
+      context: '200K',
+      costOrVram: '$15 / $75 por 1M tokens',
+      ecosystem: 'Propietario · Anthropic'
+    }
+  },
   {
     id: 'claude-3-5-sonnet',
     name: 'Claude 3.5 Sonnet',
@@ -454,6 +528,81 @@ export const AI_MODELS = [
       context: '1,000,000 tokens',
       costOrVram: '$1.25 / $10 por 1M tokens',
       ecosystem: 'Propietario · Google DeepMind'
+    }
+  },
+
+  {
+    id: 'claude-3-7-sonnet',
+    name: 'Claude 3.7 Sonnet (Thinking)',
+    provider: 'Anthropic',
+    logoKey: 'anthropic',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'proprietary',
+    licenseLabel: 'Propietario',
+    localRunnable: false,
+    localNote: 'Solo nube',
+    eraId: 'era-3',
+    releaseDate: '24 Feb 2025',
+    phaseDuration: '~3 meses antes de Claude 4',
+    status: 'Histórico',
+    isReasoning: true,
+    inDevelopmentSummary: 'Primer modelo híbrido de Anthropic: alternaba respuesta instantánea y "Extended Thinking" visible en un solo modelo, acompañado de Claude Code.',
+    capabilitySummary: 'Llevó la programación agéntica en terminal a otro nivel y compitió codo a codo con DeepSeek-R1 y OpenAI o3-mini/o3.',
+    contemporaries: 'Rival directo de OpenAI o3, DeepSeek-R1 y Gemini 2.5 Pro durante la explosión del razonamiento de principios de 2025.',
+    hallucinationLevel: 'Baja-Media',
+    metrics: {
+      logicReasoning: 84,
+      hallucinationControl: 80,
+      codingFullstack: 88,
+      scientificAnalysis: 83,
+      agenticAutonomy: 83
+    },
+    realWorldCapabilities: {
+      programming: 'Excelente en refactorización multi-archivo, frontend responsive y ejecución de pruebas desde terminal.',
+      scienceAndDocs: 'Muy claro exponiendo paso a paso su análisis de informes técnicos y financieros.'
+    },
+    specs: {
+      context: '200K',
+      costOrVram: '$3 / $15 por 1M tokens',
+      ecosystem: 'Propietario · Anthropic'
+    }
+  },
+  {
+    id: 'claude-opus-4',
+    name: 'Claude Opus 4 & Sonnet 4',
+    provider: 'Anthropic',
+    logoKey: 'anthropic',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'proprietary',
+    licenseLabel: 'Propietario',
+    localRunnable: false,
+    localNote: 'Solo nube',
+    eraId: 'era-4',
+    releaseDate: '22 May 2025',
+    phaseDuration: '~11 meses (deprecado Abr 2026 hacia serie 5)',
+    status: 'Histórico',
+    isReasoning: true,
+    inDevelopmentSummary: 'Razonamiento extendido con uso paralelo de herramientas y memoria de trabajo prolongada para sesiones largas de ingeniería.',
+    capabilitySummary: 'Consolidó a la familia Opus como referente en programación autónoma sostenida durante horas y auditoría de documentos críticos.',
+    contemporaries: 'Compitió contra OpenAI o3, GPT-5 (Ago 2025), Gemini 2.5/3 Pro y DeepSeek V4.',
+    hallucinationLevel: 'Baja',
+    metrics: {
+      logicReasoning: 91,
+      hallucinationControl: 88,
+      codingFullstack: 93,
+      scientificAnalysis: 90,
+      agenticAutonomy: 91
+    },
+    realWorldCapabilities: {
+      programming: 'Construía aplicaciones full-stack completas con backend, SQL y pruebas unitarias con mínima supervisión.',
+      scienceAndDocs: 'Muy fiable para revisión científica y económica sin inventar citas ni cifras.'
+    },
+    specs: {
+      context: '200K',
+      costOrVram: '$15 / $75 (Opus 4) · $3 / $15 (Sonnet 4)',
+      ecosystem: 'Propietario · Anthropic'
     }
   },
 
