@@ -615,7 +615,7 @@
   margin: 4px 0 6px;
 }
 
-/* Tabla responsive */
+/* Tabla comparativa responsive (matriz en escritorio, tarjetas en móvil) */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -628,22 +628,130 @@
   width: 100%;
   border-collapse: collapse;
   font-size: 13.5px;
-  min-width: 560px;
 }
 
 .data-table th,
 .data-table td {
-  padding: 11px 14px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--color-border);
   text-align: left;
+  vertical-align: top;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .data-table th {
   background: var(--color-surface-alt);
-  font-size: 12px;
+  font-size: 11.5px;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--color-muted-text);
+  white-space: nowrap;
+}
+
+.matrix-table td {
+  min-width: 195px;
+}
+
+.matrix-table td:first-child {
+  min-width: 155px;
+  background: var(--color-surface-alt);
+}
+
+.matrix-cell-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.matrix-cell-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.matrix-cell-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-muted-text);
+  line-height: 1.4;
+}
+
+.matrix-cell-scores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.mini-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 4px;
+  text-decoration: underline;
+}
+
+.table-model-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.table-sub {
+  font-size: 12px;
+  color: var(--color-muted-text);
+  margin-top: 2px;
+}
+
+.table-actions-inline {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-xs {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+
+.vs-side-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.vs-bar-side.side-b .vs-side-tag {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
 }
 
 /* Modales */
@@ -726,6 +834,64 @@
   color: var(--color-muted-text);
 }
 
+/* ==========================================================================
+   Breakpoints Responsive: Tablet (< 900px) y Celular (< 640px)
+   ========================================================================== */
+@media (max-width: 899px) {
+  .table-wrap {
+    border: none;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .responsive-table,
+  .responsive-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .responsive-table thead {
+    display: none;
+  }
+
+  .responsive-table tr {
+    display: block;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: 12px;
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .responsive-table td,
+  .matrix-table td,
+  .matrix-table td:first-child {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 0;
+    background: transparent;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .responsive-table td:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+
+  .responsive-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+  }
+}
+
 @media (max-width: 760px) {
   .duel-selectors {
     grid-template-columns: 1fr;
@@ -741,6 +907,15 @@
 
   .models-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hero-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .vs-dual-track {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
 
   .metric-row {

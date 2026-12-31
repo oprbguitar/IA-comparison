@@ -45,18 +45,17 @@ const NAV_ITEMS = [
   },
   {
     id: 'o3-spotlight',
-    label: 'Especial OpenAI o3',
-    shortLabel: 'Caso o3',
+    label: 'Cuadros por Familia',
+    shortLabel: 'Cuadros',
     group: 'Entender',
-    badge: 'VS 2026',
+    badge: '2022–26',
     mobilePrimary: true,
-    icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>`,
+    icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`,
     guide: {
-      title: 'Guía: Estudio de Caso OpenAI o3',
+      title: 'Guía: Cuadros Comparativos por Familia',
       steps: [
-        'Revisa el ciclo completo de OpenAI o3: lanzamiento en abril 2025, retiro de ChatGPT en agosto 2026 y apagado API en diciembre 2026.',
-        'Compara o3 contra sus rivales contemporáneos de 2025 (DeepSeek-R1, Gemini 2.5 Pro) y contra los modelos open-source actuales de Hugging Face.',
-        'Pulsa cualquier botón "VS o3" para abrir el duelo detallado al instante.'
+        'Usa las pestañas superiores para alternar entre el Cuadro Maestro por Época (OpenAI vs Claude/Opus vs Gemini vs Open Source), el Linaje completo de OpenAI, el Linaje completo de Claude/Opus y la referencia OpenAI o3 vs Open Source 2026.',
+        'En escritorio verás la matriz completa en columnas; en celular cada fila se adapta automáticamente a tarjeta comparativa.'
       ]
     }
   },
@@ -101,6 +100,7 @@ const state = {
   compareA: 'openai-o3',
   compareB: 'qwen-4-ecosystem',
   selectedScenario: 'fullstack-realtime',
+  familyTab: 'matrix',
   drawerOpen: false
 };
 
@@ -225,7 +225,7 @@ function renderView() {
       html = renderComparatorView(state);
       break;
     case 'o3-spotlight':
-      html = renderO3SpotlightView();
+      html = renderO3SpotlightView(state);
       break;
     case 'scenarios':
       html = renderScenariosView(state);
@@ -370,8 +370,14 @@ function initEvents() {
   });
 
   document.addEventListener('click', (e) => {
-    const target = e.target.closest('[data-nav],[data-era],[data-region],[data-license],[data-open-model],[data-compare-model],[data-preset-a],[data-duel-pair],[data-scenario],[data-action]');
+    const target = e.target.closest('[data-nav],[data-era],[data-region],[data-license],[data-open-model],[data-compare-model],[data-preset-a],[data-duel-pair],[data-scenario],[data-family-tab],[data-action]');
     if (!target) return;
+
+    if (target.dataset.familyTab) {
+      state.familyTab = target.dataset.familyTab;
+      renderView();
+      return;
+    }
 
     if (target.dataset.nav) {
       e.preventDefault();
@@ -452,6 +458,14 @@ function initEvents() {
 }
 
 function bootstrap() {
+  const syncFromHash = () => {
+    const hash = window.location.hash.replace('#', '');
+    if (NAV_ITEMS.some((i) => i.id === hash)) {
+      state.route = hash;
+      renderView();
+    }
+  };
+  window.addEventListener('hashchange', syncFromHash);
   const hash = window.location.hash.replace('#', '');
   if (NAV_ITEMS.some((i) => i.id === hash)) {
     state.route = hash;

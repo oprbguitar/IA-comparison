@@ -5,7 +5,9 @@
 ![Stack](https://img.shields.io/badge/Stack-HTML5_%C2%B7_CSS_Modular_%C2%B7_ES6-c2590a?style=for-the-badge)
 ![Temas](https://img.shields.io/badge/Temas-4_(Claro_%7C_Oscuro_%7C_WCAG_AAA)-334155?style=for-the-badge)
 
-> **Entorno web interactivo y responsive (diseñado para escritorio y celular)** que recorre la evolución completa de los modelos de inteligencia artificial desde 2022 hasta diciembre de 2026: modelos de frontera estadounidenses, el ascenso open-weight chino, la IA soberana europea y la comparación directa **"Antes vs Ahora"** con foco especial en **OpenAI o3**.
+> **Entorno web interactivo y responsive (adaptado a escritorio, tablet y celular)** que recorre la evolución completa de los modelos de inteligencia artificial desde 2022 hasta diciembre de 2026: **todos los hitos de OpenAI**, **todos los hitos de Claude / Opus**, **Google Gemini**, el ascenso **open-weight chino** y la **IA soberana europea**.
+>
+> 🌐 **Ver web publicada en vivo:** [https://oprbguitar.github.io/IA-comparison/](https://oprbguitar.github.io/IA-comparison/)
 
 ---
 

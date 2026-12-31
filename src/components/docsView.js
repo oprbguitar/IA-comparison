@@ -29,7 +29,7 @@ export function renderDocsView() {
           El ecosistema open-weight ha cambiado el equilibrio geopolítico de la IA local y empresarial:
         </p>
         <div class="table-wrap">
-          <table class="data-table" style="min-width:0">
+          <table class="data-table responsive-table">
             <thead>
               <tr>
                 <th>Región</th>
@@ -39,19 +39,19 @@ export function renderDocsView() {
             </thead>
             <tbody>
               <tr>
-                <td><strong>China</strong></td>
-                <td><span class="era-meta-mono">1.15B</span></td>
-                <td>Qwen 4 (69% fine-tunes), DeepSeek V4, GLM-5.4, Kimi K3.1</td>
+                <td data-label="Región"><strong>China</strong></td>
+                <td data-label="Descargas HF 2026"><span class="era-meta-mono">1.15B</span></td>
+                <td data-label="Referentes principales">Qwen 4 (69% fine-tunes), DeepSeek V4, GLM-5.4, Kimi K3.1</td>
               </tr>
               <tr>
-                <td><strong>EE.UU.</strong></td>
-                <td><span class="era-meta-mono">723M</span></td>
-                <td>Llama 4, Gemma 4, Phi</td>
+                <td data-label="Región"><strong>EE.UU.</strong></td>
+                <td data-label="Descargas HF 2026"><span class="era-meta-mono">723M</span></td>
+                <td data-label="Referentes principales">Llama 4, Gemma 4, Phi</td>
               </tr>
               <tr>
-                <td><strong>Europa</strong></td>
-                <td><span class="era-meta-mono">163M</span></td>
-                <td>Mistral Large 4, Mistral 5 Nano/Flash, Voxtral 3</td>
+                <td data-label="Región"><strong>Europa</strong></td>
+                <td data-label="Descargas HF 2026"><span class="era-meta-mono">163M</span></td>
+                <td data-label="Referentes principales">Mistral Large 4, Mistral 5 Nano/Flash, Voxtral 3</td>
               </tr>
             </tbody>
           </table>

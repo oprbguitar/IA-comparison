@@ -1,148 +1,285 @@
 import { AI_MODELS } from '../data/models.js';
 import { renderLogo } from '../data/logos.js';
 
-export function renderO3SpotlightView() {
-  const o3 = AI_MODELS.find((m) => m.id === 'openai-o3');
-  const rivals2025 = ['deepseek-r1', 'gemini-2-5-pro', 'openai-o1'].map((id) => AI_MODELS.find((m) => m.id === id)).filter(Boolean);
-  const open2026 = ['qwen-4-ecosystem', 'deepseek-v4', 'mistral-large-4-v5', 'glm-kimi-gemma-local']
-    .map((id) => AI_MODELS.find((m) => m.id === id))
+const FAMILY_TABS = [
+  { id: 'matrix', label: 'Cuadro Maestro por Época' },
+  { id: 'openai', label: 'Linaje OpenAI (GPT → o3 → Astra)' },
+  { id: 'claude', label: 'Linaje Claude / Opus (2 → 5.6)' },
+  { id: 'o3-ref', label: 'Referencia o3 vs Open Source 2026' }
+];
+
+const ERA_MATRIX_ROWS = [
+  {
+    era: 'Fase 1 · 2022–2024',
+    subtitle: 'Despertar Generativo (~15 meses)',
+    openai: { id: 'gpt-4-classic', note: 'GPT-3.5 (Nov 22) → GPT-4 (Mar 23). Rey inicial.' },
+    claude: { id: 'claude-2', note: 'Claude 2 / 2.1 (Jul 23). 200K contexto, menos alucinación.' },
+    gemini: { id: 'gemini-1-0', note: 'PaLM 2 → Gemini 1.0 (Dic 23). Multimodal nativo.' },
+    open: { id: 'mistral-7b-llama2', note: 'Llama 2 / Mistral 7B (EU). China ~1 año atrás.' }
+  },
+  {
+    era: 'Fase 2 · 2024',
+    subtitle: 'Multimodal y Contexto (~6 meses)',
+    openai: { id: 'gpt-4o', note: 'GPT-4o (May 24). Voz/visión rápida.' },
+    claude: { id: 'claude-3-5-sonnet', note: 'Claude 3 Opus (Mar 24) → 3.5 Sonnet (Jun 24). Líder código.' },
+    gemini: { id: 'gemini-1-5-pro', note: 'Gemini 1.5 Pro (Feb 24). Ventana de 2M tokens.' },
+    open: { id: 'llama-3-1-405b', note: 'Llama 3.1 405B / Qwen 2 / Mistral Large 2.' }
+  },
+  {
+    era: 'Fase 3 · 2024–2025',
+    subtitle: 'Revolución del Razonamiento (~11 meses)',
+    openai: { id: 'openai-o3', note: 'o1 (Sep 24) → OpenAI o3 (Abr 25). Referente razonamiento.' },
+    claude: { id: 'claude-3-7-sonnet', note: 'Claude 3.7 Sonnet Thinking (Feb 25) + Claude Code.' },
+    gemini: { id: 'gemini-2-5-pro', note: 'Gemini 2.5 Pro (Mar 25). Thinking + 1M contexto.' },
+    open: { id: 'deepseek-r1', note: 'DeepSeek-R1 (Ene 25, China MIT). Shock global open-weight.' }
+  },
+  {
+    era: 'Fase 4 · 2025–2026',
+    subtitle: 'Agentes y Convergencia (~13 meses)',
+    openai: { id: 'gpt-5-family', note: 'GPT-5 (Ago 25) → GPT-5.6 Sol/Terra (Jul 26). Retiro o3.' },
+    claude: { id: 'claude-opus-4', note: 'Claude Opus 4 & Sonnet 4 (May 25). Agentes sostenidos.' },
+    gemini: { id: 'gemini-2-5-pro', note: 'Gemini 3 / 3.1 Pro (Nov 25 – Feb 26).' },
+    open: { id: 'deepseek-v4', note: 'DeepSeek V4 (Abr 26) · Llama 4 · Qwen 3.5.' }
+  },
+  {
+    era: 'Fase 5 · Dic 2026',
+    subtitle: 'Frontera Actual y Local (En curso)',
+    openai: { id: 'gpt-6-3-astra', note: 'GPT-6.3 Astra (Dic 26). Razonamiento y agentes flagship.' },
+    claude: { id: 'claude-opus-5-6', note: 'Claude Opus 5.6 & Sonnet 5.6 (21 Dic 26). $4/$20.' },
+    gemini: { id: 'gemini-4-carbon', note: 'Gemini 4 Carbon / Neon / Helium (Nov–Dic 26).' },
+    open: { id: 'qwen-4-ecosystem', note: 'Qwen 4 (69% HF) · DeepSeek V4.1 · Mistral 5 (EU).' }
+  }
+];
+
+function getModel(id) {
+  return AI_MODELS.find((m) => m.id === id);
+}
+
+function renderMatrixCell(cell) {
+  const m = getModel(cell.id);
+  if (!m) return cell.note;
+  return `
+    <div class="matrix-cell-inner">
+      <div class="matrix-cell-head">
+        ${renderLogo(m.logoKey, 24)}
+        <strong>${m.name}</strong>
+      </div>
+      <p class="matrix-cell-note">${cell.note}</p>
+      <div class="matrix-cell-scores">
+        <span class="mini-pill">Lógica ${m.metrics.logicReasoning}</span>
+        <span class="mini-pill">Código ${m.metrics.codingFullstack}</span>
+        <button class="link-btn" type="button" data-open-model="${m.id}">Ficha</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderLineageTable(models, compareTargetId, compareLabel) {
+  return `
+    <div class="table-wrap">
+      <table class="data-table responsive-table">
+        <thead>
+          <tr>
+            <th>Modelo</th>
+            <th>Fecha / Fase</th>
+            <th>Alucinación</th>
+            <th>Lógica</th>
+            <th>Código</th>
+            <th>Ciencia/Lab</th>
+            <th>Comparar</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${models
+            .map(
+              (m) => `
+            <tr>
+              <td data-label="Modelo">
+                <div class="table-model-cell">
+                  ${renderLogo(m.logoKey, 28)}
+                  <div>
+                    <strong>${m.name}</strong>
+                    <div class="table-sub">${m.specs.context} · ${m.status}</div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Fecha / Fase">
+                <div><strong>${m.releaseDate}</strong></div>
+                <div class="table-sub">${m.phaseDuration}</div>
+              </td>
+              <td data-label="Alucinación">
+                <span class="tag ${m.metrics.hallucinationControl >= 85 ? 'tag-open' : m.metrics.hallucinationControl >= 70 ? 'tag-region' : 'tag-status-retired'}">
+                  ${m.hallucinationLevel} (${m.metrics.hallucinationControl})
+                </span>
+              </td>
+              <td data-label="Lógica"><span class="era-meta-mono">${m.metrics.logicReasoning}/100</span></td>
+              <td data-label="Código"><span class="era-meta-mono">${m.metrics.codingFullstack}/100</span></td>
+              <td data-label="Ciencia/Lab"><span class="era-meta-mono">${m.metrics.scientificAnalysis}/100</span></td>
+              <td data-label="Comparar">
+                <div class="table-actions-inline">
+                  <button class="btn-secondary btn-xs" type="button" data-open-model="${m.id}">Ficha</button>
+                  <button class="btn-primary btn-xs" type="button" data-duel-pair="${m.id}|${compareTargetId}">${compareLabel}</button>
+                </div>
+              </td>
+            </tr>`
+            )
+            .join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+export function renderO3SpotlightView(state = {}) {
+  const activeTab = state.familyTab || 'matrix';
+
+  const openaiLineage = [
+    'gpt-3-5-turbo',
+    'gpt-4-classic',
+    'gpt-4o',
+    'openai-o1',
+    'openai-o3',
+    'gpt-5-family',
+    'gpt-6-3-astra'
+  ]
+    .map(getModel)
     .filter(Boolean);
+
+  const claudeLineage = [
+    'claude-2',
+    'claude-3-opus',
+    'claude-3-5-sonnet',
+    'claude-3-7-sonnet',
+    'claude-opus-4',
+    'claude-opus-5-6'
+  ]
+    .map(getModel)
+    .filter(Boolean);
+
+  const o3 = getModel('openai-o3');
+  const open2026 = ['qwen-4-ecosystem', 'deepseek-v4', 'mistral-large-4-v5', 'glm-kimi-gemma-local']
+    .map(getModel)
+    .filter(Boolean);
+
+  let contentHtml = '';
+
+  if (activeTab === 'matrix') {
+    contentHtml = `
+      <section class="spotlight-card">
+        <div class="era-summary-top" style="margin-bottom:12px">
+          <h2>Cuadro Comparativo Cronológico: OpenAI vs Claude/Opus vs Gemini vs Open Source</h2>
+          <span class="era-meta-mono">2022 → Dic 2026</span>
+        </div>
+        <p class="model-summary" style="margin-bottom:14px">
+          Cada fila muestra qué lanzaron al mismo tiempo OpenAI, Anthropic (Claude/Opus), Google (Gemini) y el bloque Open-Weight (China, Europa y EE.UU.). En celular cada época se agrupa como tarjeta comparativa sin scroll incómodo.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table responsive-table matrix-table">
+            <thead>
+              <tr>
+                <th>Época / Duración</th>
+                <th>OpenAI (GPT / o-series)</th>
+                <th>Anthropic (Claude / Opus)</th>
+                <th>Google (Gemini)</th>
+                <th>Open Source / China / EU</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ERA_MATRIX_ROWS.map(
+                (row) => `
+                <tr>
+                  <td data-label="Época">
+                    <strong>${row.era}</strong>
+                    <div class="table-sub">${row.subtitle}</div>
+                  </td>
+                  <td data-label="OpenAI">${renderMatrixCell(row.openai)}</td>
+                  <td data-label="Claude / Opus">${renderMatrixCell(row.claude)}</td>
+                  <td data-label="Gemini">${renderMatrixCell(row.gemini)}</td>
+                  <td data-label="Open Source / China / EU">${renderMatrixCell(row.open)}</td>
+                </tr>`
+              ).join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    `;
+  } else if (activeTab === 'openai') {
+    contentHtml = `
+      <section class="spotlight-card">
+        <div class="model-card-header" style="margin-bottom:12px">
+          ${renderLogo('openai', 40)}
+          <div class="model-card-title">
+            <h2>Todos los hitos de OpenAI en el tiempo (2022–2026)</h2>
+            <div class="model-provider-line">De GPT-3.5 y GPT-4 al salto de razonamiento (o1, o3) hasta GPT-5.6 y GPT-6.3 Astra</div>
+          </div>
+        </div>
+        ${renderLineageTable(openaiLineage, 'claude-opus-5-6', 'VS Opus 5.6')}
+      </section>
+    `;
+  } else if (activeTab === 'claude') {
+    contentHtml = `
+      <section class="spotlight-card">
+        <div class="model-card-header" style="margin-bottom:12px">
+          ${renderLogo('anthropic', 40)}
+          <div class="model-card-title">
+            <h2>Todos los hitos de Claude / Opus en el tiempo (2023–2026)</h2>
+            <div class="model-provider-line">De Claude 2 y Claude 3 Opus a 3.5/3.7 Sonnet, Opus 4 y el recién lanzado Claude Opus 5.6 (Dic 2026)</div>
+          </div>
+        </div>
+        ${renderLineageTable(claudeLineage, 'gpt-6-3-astra', 'VS Astra 6.3')}
+      </section>
+    `;
+  } else {
+    contentHtml = `
+      <div class="o3-timeline-strip" aria-label="Línea de vida de referencia OpenAI o3">
+        <div class="o3-milestone">
+          <strong>16 Abr 2025 · Lanzamiento</strong>
+          OpenAI o3 estrena pensamiento agéntico con búsqueda, Python y zoom visual.
+        </div>
+        <div class="o3-milestone">
+          <strong>Ago 2025 · Convergencia</strong>
+          GPT-5 unifica chat y razonamiento; o3 comienza su transición.
+        </div>
+        <div class="o3-milestone">
+          <strong>26 Ago 2026 · Retiro ChatGPT</strong>
+          Retirado tras ~16 meses de fase activa hacia GPT-5.6 / 6.x.
+        </div>
+        <div class="o3-milestone">
+          <strong>11 Dic 2026 · Apagado API</strong>
+          Hoy modelos open-weight locales superan su puntaje a una fracción del costo.
+        </div>
+      </div>
+
+      <section class="spotlight-card">
+        <div class="model-card-header" style="margin-bottom:12px">
+          ${renderLogo('huggingface', 40)}
+          <div class="model-card-title">
+            <h2>Referencia OpenAI o3 (Abr 2025) vs Modelos Open Source Actuales (Dic 2026)</h2>
+            <div class="model-provider-line">Lo que antes exigía API cerrada ($10/$40) ahora corre en Hugging Face y hardware local</div>
+          </div>
+        </div>
+        ${renderLineageTable([o3, ...open2026], 'openai-o3', 'VS o3')}
+      </section>
+    `;
+  }
 
   return `
     <section class="page-hero">
-      <h1>Estudio de Caso: OpenAI o3 — Antes (2025) vs Ahora (Dic 2026)</h1>
+      <h1>Cuadros Comparativos por Familias (2022–2026)</h1>
       <p>
-        OpenAI o3 marcó el punto de quiebre del razonamiento agéntico en abril de 2025. Aquí ves su ciclo completo de vida, contra quién compitió cuando salió y cómo lo superan hoy los modelos open-source locales en Hugging Face.
+        Compara generación por generación cómo nacieron y evolucionaron <strong>OpenAI</strong>, <strong>Claude / Opus</strong>, <strong>Gemini</strong> y los modelos <strong>Open Source / Chinos / Europeos</strong> en cada época — usando OpenAI o3 como referencia de transición hacia el razonamiento.
       </p>
     </section>
 
-    <div class="o3-timeline-strip" aria-label="Línea de vida de OpenAI o3">
-      <div class="o3-milestone">
-        <strong>16 Abr 2025 · Lanzamiento</strong>
-        Sale OpenAI o3 con pensamiento agéntico (búsqueda, Python y zoom visual dentro de su cadena de pensamiento).
-      </div>
-      <div class="o3-milestone">
-        <strong>Ago 2025 · Convergencia</strong>
-        Llega GPT-5 fusionando chat + razonamiento; o3 empieza a ceder protagonismo como modelo separado.
-      </div>
-      <div class="o3-milestone">
-        <strong>26 Ago 2026 · Retiro ChatGPT</strong>
-        OpenAI retira o3 de ChatGPT tras ~16 meses de fase activa, migrando usuarios a la línea GPT-5.6 / 6.x.
-      </div>
-      <div class="o3-milestone">
-        <strong>11 Dic 2026 · Apagado API</strong>
-        Se apagan los snapshots API de o3 y GPT-5; hoy el sucesor insignia es GPT-6.3 Astra.
-      </div>
+    <div class="era-tabs" role="tablist" aria-label="Seleccionar cuadro comparativo">
+      ${FAMILY_TABS.map(
+        (t) => `
+        <button class="era-tab" type="button" data-family-tab="${t.id}" aria-pressed="${activeTab === t.id}">
+          ${t.label}
+        </button>`
+      ).join('')}
     </div>
 
-    <div class="scenario-layout" style="margin-bottom:20px">
-      <article class="spotlight-card">
-        <div class="model-card-header" style="margin-bottom:10px">
-          ${renderLogo('openai', 42)}
-          <div class="model-card-title">
-            <h3>1. En su época (Abril 2025): ¿Contra quién competía o3?</h3>
-            <div class="model-provider-line">Fase 3: Revolución del Razonamiento</div>
-          </div>
-        </div>
-        <p class="model-summary" style="margin-bottom:12px">
-          Cuando salió o3, lideró en razonamiento con herramientas (código + análisis visual), pero tenía dos debilidades notables: <strong>precio elevado ($10/$40 iniciales)</strong> y <strong>alucinaciones en afirmaciones factuales</strong> (al razonar demasiado, a veces defendía premisas falsas con seguridad).
-        </p>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Rival 2025</th>
-                <th>Origen</th>
-                <th>Lógica</th>
-                <th>Anti-Alucinación</th>
-                <th>Acción</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="background:var(--color-primary-soft);font-weight:700">
-                <td>OpenAI o3 (Referencia)</td>
-                <td>EE.UU. · Propietario</td>
-                <td>${o3.metrics.logicReasoning}</td>
-                <td>${o3.metrics.hallucinationControl}</td>
-                <td>—</td>
-              </tr>
-              ${rivals2025
-                .map(
-                  (r) => `
-                <tr>
-                  <td><strong>${r.name}</strong></td>
-                  <td>${r.regionLabel}</td>
-                  <td>${r.metrics.logicReasoning}</td>
-                  <td>${r.metrics.hallucinationControl}</td>
-                  <td><button class="btn-secondary" style="height:30px;padding:0 10px" type="button" data-duel-pair="openai-o3|${r.id}">VS o3</button></td>
-                </tr>`
-                )
-                .join('')}
-            </tbody>
-          </table>
-        </div>
-      </article>
-
-      <article class="spotlight-card">
-        <div class="model-card-header" style="margin-bottom:10px">
-          ${renderLogo('huggingface', 42)}
-          <div class="model-card-title">
-            <h3>2. Hoy (Dic 2026): o3 vs Open Source y Locales</h3>
-            <div class="model-provider-line">El salto de 18 meses en Hugging Face</div>
-          </div>
-        </div>
-        <p class="model-summary" style="margin-bottom:12px">
-          En diciembre de 2026, <strong>la potencia que antes exigía pagar API cerrada por o3 ya es superada por modelos open-weight</strong> chinos y europeos que corren en tu propia GPU o por centavos en API, con ventanas de hasta 1M tokens y menos alucinaciones.
-        </p>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Modelo Open 2026</th>
-                <th>Región / Local</th>
-                <th>Lógica</th>
-                <th>Código</th>
-                <th>Acción</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${open2026
-                .map(
-                  (m) => `
-                <tr>
-                  <td><strong>${m.name}</strong></td>
-                  <td>${m.regionLabel}</td>
-                  <td>${m.metrics.logicReasoning} <small style="color:var(--color-success)">(${m.metrics.logicReasoning >= o3.metrics.logicReasoning ? '+' + (m.metrics.logicReasoning - o3.metrics.logicReasoning) : m.metrics.logicReasoning - o3.metrics.logicReasoning})</small></td>
-                  <td>${m.metrics.codingFullstack}</td>
-                  <td><button class="btn-primary" style="height:30px;padding:0 10px" type="button" data-duel-pair="openai-o3|${m.id}">VS o3</button></td>
-                </tr>`
-                )
-                .join('')}
-            </tbody>
-          </table>
-        </div>
-      </article>
-    </div>
-
-    <section class="era-summary-card">
-      <div class="era-summary-top">
-        <h2>Conclusión práctica: ¿Qué usar hoy si amabas OpenAI o3?</h2>
-        <span class="era-meta-mono">Guía rápida Dic 2026</span>
-      </div>
-      <div class="era-summary-grid">
-        <div class="era-summary-box">
-          <strong>Máxima frontera nube (EE.UU.)</strong>
-          GPT-6.3 Astra, Claude Opus 5.6 o Gemini 4 Carbon superan ampliamente a o3 en razonamiento, código full-stack y control de alucinaciones.
-        </div>
-        <div class="era-summary-box">
-          <strong>Máxima eficiencia / Open Weight (China)</strong>
-          DeepSeek V4.1 Flash ($0.08/$0.33 por 1M, 1M contexto) y Qwen4-35B-A3B (solo 3B activos) igualan o superan a o3 por una mínima fracción del precio.
-        </div>
-        <div class="era-summary-box">
-          <strong>Privacidad / Soberanía (Europa y Local)</strong>
-          Mistral Large 4 / Mistral 5 Flash y Gemma 4 permiten ejecutar flujos de razonamiento y documentos sensibles on-premise sin depender de APIs externas.
-        </div>
-      </div>
-    </section>
+    ${contentHtml}
   `;
 }
