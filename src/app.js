@@ -1,6 +1,7 @@
 import { AI_MODELS } from './data/models.js';
 import { renderLogo } from './data/logos.js';
 import { renderModelExplorerView } from './components/modelExplorerView.js';
+import { renderVisualTimelineView, getSortedTimelineModels } from './components/visualTimelineView.js';
 import { renderSkillsView } from './components/skillsView.js';
 import { renderTimelineView, renderMetricBar } from './components/timelineView.js';
 import { renderO3SpotlightView } from './components/o3SpotlightView.js';
@@ -9,7 +10,6 @@ import { renderDocsView } from './components/docsView.js';
 
 /**
  * Modelo declarativo único de navegación (EOS APP-SHELL-NAVIGATION §3).
- * Alimenta menú completo, compacto, cajón móvil, barra inferior y guía contextual.
  */
 const NAV_ITEMS = [
   {
@@ -17,15 +17,30 @@ const NAV_ITEMS = [
     label: 'Explorar Modelo',
     shortLabel: 'Explorar',
     group: 'Descubrir',
-    badge: '1 clic',
+    badge: 'Plegable',
     mobilePrimary: true,
     icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>`,
     guide: {
-      title: 'Guía: Explorador Automático por Modelo',
+      title: 'Guía: Explorador Plegable por Modelo',
       steps: [
-        'Filtra por empresa (Google, OpenAI, Anthropic, DeepSeek, Qwen, Mistral...) y toca un solo modelo (por ejemplo Claude Opus 5.0 o Gemini 2.5 Pro).',
-        'Automáticamente se desplegará su ficha completa, si es multimodal o especializado, su peso en GB si es descargable en PC (comprimido Q4 vs sin comprimir FP16), los rivales que compitieron en su época y los modelos actuales (Dic 2026) que ya lo igualan o sobrepasan.',
-        'Toca "Explorar este modelo →" en cualquier rival o sucesor para seguir navegando la historia.'
+        'Pulsa "Cambiar modelo ▾" para abrir las carpetas plegables por empresa (Anthropic, OpenAI, Google, DeepSeek, Qwen, Mistral...).',
+        'Al elegir cualquier modelo (por ejemplo Claude Opus 4.6), el selector se pliega automáticamente y despliega su historia, multimodalidad, pesos PC (FP16 vs Q4), rivales de su época y modelos actuales (de pago y gratuitos/open-source) que ya lo superan.'
+      ]
+    }
+  },
+  {
+    id: 'visual-timeline',
+    label: 'Línea Gráfica',
+    shortLabel: 'Gráfica',
+    group: 'Descubrir',
+    badge: 'Animada',
+    mobilePrimary: true,
+    icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>`,
+    guide: {
+      title: 'Guía: Línea de Tiempo Gráfica Animada',
+      steps: [
+        'Pulsa "▶ Reproducir evolución" para ver cómo nacieron y escalaron los modelos desde 2022 hasta Dic 2026.',
+        'Haz clic en cualquier punto del gráfico SVG o mueve la barra de progreso para inspeccionar un hito y saltar a su comparación de rivales.'
       ]
     }
   },
@@ -33,15 +48,14 @@ const NAV_ITEMS = [
     id: 'skills',
     label: 'Por Habilidad',
     shortLabel: 'Habilidad',
-    group: 'Descubrir',
+    group: 'Entender',
     mobilePrimary: true,
     icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
     guide: {
       title: 'Guía: Modelos por Tipo de Habilidad',
       steps: [
         'Selecciona una habilidad (Analítica, Programación, Multimodal, Ciencia/Economía, Local en PC o Agentes).',
-        'Activa los filtros rápidos para ver solo modelos descargables en PC (con su peso comprimido en GB) o solo multimodales.',
-        'Pulsa "Ver rivales →" en cualquier fila para abrir su radiografía completa.'
+        'Activa los filtros rápidos para ver solo descargables en PC (con peso Q4/FP16) o solo multimodales.'
       ]
     }
   },
@@ -55,23 +69,20 @@ const NAV_ITEMS = [
     guide: {
       title: 'Guía: Cuadros Comparativos por Familia',
       steps: [
-        'Alterna entre el Cuadro Maestro por Época (OpenAI vs Claude/Opus vs Gemini vs Open Source), el Linaje OpenAI, el Linaje Claude/Opus y la referencia o3 vs Open Source 2026.',
-        'En celular cada fila se convierte en tarjeta comparativa sin scroll horizontal.'
+        'Alterna entre el Cuadro Maestro por Época, Linaje OpenAI, Linaje Claude/Opus (incluyendo 4.5, 4.6, 4.7 y 4.8) y la referencia o3 vs Open Source 2026.'
       ]
     }
   },
   {
     id: 'timeline',
-    label: 'Fases & Catálogo',
-    shortLabel: 'Fases',
-    group: 'Entender',
-    mobilePrimary: true,
+    label: 'Catálogo Completo',
+    shortLabel: 'Catálogo',
+    group: 'Construir',
     icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="12" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 15.5 11M15.5 13l-7 3.5"/></svg>`,
     guide: {
-      title: 'Guía: Fases y Catálogo Completo',
+      title: 'Guía: Catálogo y Búsqueda',
       steps: [
-        'Explora las 5 fases históricas (2022–2026) o usa la barra de búsqueda superior para encontrar cualquier modelo.',
-        'Filtra por región (EE.UU., China, Europa), Open Source / HF o Ejecutable Local.'
+        'Filtra por fase, región (EE.UU., China, Europa), Open Source / HF o Ejecutable Local.'
       ]
     }
   },
@@ -84,8 +95,7 @@ const NAV_ITEMS = [
     guide: {
       title: 'Guía: Casos Reales de Desarrollo y Ciencia',
       steps: [
-        'Alterna entre Programación Full-Stack, Diseño de Bases de Datos, Ciencia/Laboratorio y Análisis Económico.',
-        'Observa cómo evolucionó la capacidad real entre 2023, 2025 y diciembre 2026.'
+        'Alterna entre Programación Full-Stack, Diseño de Bases de Datos, Ciencia/Laboratorio y Análisis Económico.'
       ]
     }
   },
@@ -99,8 +109,7 @@ const NAV_ITEMS = [
     guide: {
       title: 'Guía: Metodología y Evidencia EOS',
       steps: [
-        'Consulta cómo se separan hechos públicos verificados de índices editoriales comparativos (regla EOS §6).',
-        'Explora la distribución global de descargas en Hugging Face 2026 y la galería de laboratorios.'
+        'Consulta cómo se separan hechos públicos verificados de índices editoriales comparativos (regla EOS §6).'
       ]
     }
   }
@@ -108,8 +117,13 @@ const NAV_ITEMS = [
 
 const state = {
   route: 'explorer',
-  explorerFamily: 'Todas',
-  selectedExplorerModel: 'claude-opus-5-0',
+  selectedExplorerModel: 'claude-opus-4-6',
+  pickerOpen: false,
+  openCompanyGroup: 'Anthropic',
+  modernFilter: 'all',
+  visualTimelineFilter: 'all',
+  visualTimelineStep: AI_MODELS.length - 1,
+  visualTimelinePlaying: false,
   selectedSkill: 'analytic',
   skillOnlyPc: false,
   skillOnlyMultimodal: false,
@@ -121,6 +135,8 @@ const state = {
   familyTab: 'matrix',
   drawerOpen: false
 };
+
+let playbackTimer = null;
 
 const els = {
   sidebar: document.getElementById('app-sidebar'),
@@ -139,6 +155,33 @@ const els = {
   modelTitle: document.getElementById('model-modal-title'),
   modelBody: document.getElementById('model-modal-body')
 };
+
+function stopPlayback() {
+  state.visualTimelinePlaying = false;
+  if (playbackTimer) {
+    clearInterval(playbackTimer);
+    playbackTimer = null;
+  }
+}
+
+function startPlayback() {
+  const list = getSortedTimelineModels(state.visualTimelineFilter);
+  if (state.visualTimelineStep >= list.length - 1) {
+    state.visualTimelineStep = 0;
+  }
+  state.visualTimelinePlaying = true;
+  renderView();
+  playbackTimer = setInterval(() => {
+    const models = getSortedTimelineModels(state.visualTimelineFilter);
+    if (state.visualTimelineStep < models.length - 1) {
+      state.visualTimelineStep += 1;
+      renderView();
+    } else {
+      stopPlayback();
+      renderView();
+    }
+  }, 850);
+}
 
 function isMobileViewport() {
   return window.innerWidth < 900;
@@ -233,6 +276,9 @@ function renderNavigation() {
 function renderView() {
   let html = '';
   switch (state.route) {
+    case 'visual-timeline':
+      html = renderVisualTimelineView(state);
+      break;
     case 'skills':
       html = renderSkillsView(state);
       break;
@@ -258,6 +304,9 @@ function renderView() {
 }
 
 function navigate(routeId) {
+  if (routeId !== 'visual-timeline') {
+    stopPlayback();
+  }
   state.route = routeId;
   if (window.location.hash !== `#${routeId}`) {
     history.replaceState(null, '', `#${routeId}`);
@@ -288,13 +337,13 @@ function openModelModal(modelId) {
   els.modelBody.innerHTML = `
     <div class="badge-row" style="margin-bottom:14px">
       <span class="tag ${m.modality.isMultimodal ? 'tag-prop' : 'tag-region'}">${m.modality.label}</span>
-      <span class="tag ${m.pcDownload.available ? 'tag-open' : 'tag-region'}">${m.pcDownload.available ? 'Descargable en PC' : 'Solo Nube'}</span>
+      <span class="tag ${m.pcDownload.available ? 'tag-open' : 'tag-region'}">${m.pcDownload.available ? 'Gratis / Descargable PC' : 'De Pago / Solo Nube'}</span>
       <span class="tag tag-region">Alucinación: ${m.hallucinationLevel}</span>
     </div>
 
     <div class="detail-section">
-      <h4>Qué hizo en su época / Qué hace hoy</h4>
-      <p class="model-summary">${m.capabilitySummary}</p>
+      <h4>Breve historia — Qué ocurrió</h4>
+      <p class="model-summary">${m.inDevelopmentSummary} ${m.capabilitySummary}</p>
       <p class="model-summary" style="margin-top:6px;color:var(--color-muted-text)">${m.whatItDoesNow || ''}</p>
     </div>
 
@@ -320,7 +369,7 @@ function openModelModal(modelId) {
     </div>
 
     <div style="display:flex;gap:10px;margin-top:16px">
-      <button class="btn-primary" type="button" data-select-explorer="${m.id}">Abrir en Explorador (Ver rivales y sucesores)</button>
+      <button class="btn-primary" type="button" data-select-explorer="${m.id}">Ir a comparación de rivales y sucesores →</button>
     </div>
   `;
   els.modelModal.hidden = false;
@@ -352,9 +401,18 @@ function initEvents() {
   els.searchInput.addEventListener('input', (e) => {
     state.searchQuery = e.target.value;
     if (state.route !== 'timeline') {
+      stopPlayback();
       state.route = 'timeline';
     }
     renderView();
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target.id === 'vt-range') {
+      stopPlayback();
+      state.visualTimelineStep = Number(e.target.value);
+      renderView();
+    }
   });
 
   document.addEventListener('keydown', (e) => {
@@ -367,19 +425,25 @@ function initEvents() {
 
   document.addEventListener('click', (e) => {
     const target = e.target.closest(
-      '[data-nav],[data-explorer-family],[data-select-explorer],[data-skill-id],[data-skill-toggle],[data-era],[data-region],[data-license],[data-open-model],[data-compare-model],[data-duel-pair],[data-scenario],[data-family-tab],[data-action]'
+      '[data-nav],[data-toggle-picker],[data-toggle-company],[data-modern-filter],[data-select-explorer],[data-vt-action],[data-vt-filter],[data-vt-select-idx],[data-skill-id],[data-skill-toggle],[data-era],[data-region],[data-license],[data-open-model],[data-compare-model],[data-duel-pair],[data-scenario],[data-family-tab],[data-action]'
     );
     if (!target) return;
 
-    if (target.dataset.explorerFamily) {
-      state.explorerFamily = target.dataset.explorerFamily;
-      const list =
-        state.explorerFamily === 'Todas'
-          ? AI_MODELS
-          : AI_MODELS.filter((m) => m.family === state.explorerFamily);
-      if (list.length && !list.some((m) => m.id === state.selectedExplorerModel)) {
-        state.selectedExplorerModel = list[0].id;
-      }
+    if (target.dataset.togglePicker) {
+      state.pickerOpen = !state.pickerOpen;
+      renderView();
+      return;
+    }
+
+    if (target.dataset.toggleCompany) {
+      const grp = target.dataset.toggleCompany;
+      state.openCompanyGroup = state.openCompanyGroup === grp ? '' : grp;
+      renderView();
+      return;
+    }
+
+    if (target.dataset.modernFilter) {
+      state.modernFilter = target.dataset.modernFilter;
       renderView();
       return;
     }
@@ -388,10 +452,46 @@ function initEvents() {
       els.modelModal.hidden = true;
       state.selectedExplorerModel = target.dataset.selectExplorer;
       const chosen = AI_MODELS.find((m) => m.id === state.selectedExplorerModel);
-      if (chosen && state.explorerFamily !== 'Todas' && state.explorerFamily !== chosen.family) {
-        state.explorerFamily = 'Todas';
-      }
+      if (chosen) state.openCompanyGroup = chosen.family;
+      state.pickerOpen = false;
+      state.modernFilter = 'all';
       navigate('explorer');
+      return;
+    }
+
+    if (target.dataset.vtAction) {
+      const act = target.dataset.vtAction;
+      if (act === 'toggle-play') {
+        if (state.visualTimelinePlaying) {
+          stopPlayback();
+          renderView();
+        } else {
+          startPlayback();
+        }
+      } else if (act === 'restart') {
+        stopPlayback();
+        state.visualTimelineStep = 0;
+        startPlayback();
+      } else if (act === 'show-all') {
+        stopPlayback();
+        state.visualTimelineStep = getSortedTimelineModels(state.visualTimelineFilter).length - 1;
+        renderView();
+      }
+      return;
+    }
+
+    if (target.dataset.vtFilter) {
+      stopPlayback();
+      state.visualTimelineFilter = target.dataset.vtFilter;
+      state.visualTimelineStep = getSortedTimelineModels(state.visualTimelineFilter).length - 1;
+      renderView();
+      return;
+    }
+
+    if (target.dataset.vtSelectIdx !== undefined) {
+      stopPlayback();
+      state.visualTimelineStep = Number(target.dataset.vtSelectIdx);
+      renderView();
       return;
     }
 
@@ -458,6 +558,7 @@ function initEvents() {
       els.modelModal.hidden = true;
       const id = target.dataset.compareModel || target.dataset.duelPair.split('|')[0];
       state.selectedExplorerModel = id;
+      state.pickerOpen = false;
       navigate('explorer');
       return;
     }
@@ -473,6 +574,7 @@ function bootstrap() {
   const syncFromHash = () => {
     const hash = window.location.hash.replace('#', '');
     if (NAV_ITEMS.some((i) => i.id === hash)) {
+      if (hash !== 'visual-timeline') stopPlayback();
       state.route = hash;
       renderView();
     }

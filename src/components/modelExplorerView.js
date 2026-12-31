@@ -3,43 +3,80 @@ import { AI_ERAS } from '../data/eras.js';
 import { renderLogo } from '../data/logos.js';
 import { renderMetricBar } from './timelineView.js';
 
-const FAMILIES = ['Todas', 'Google', 'OpenAI', 'Anthropic', 'DeepSeek', 'Qwen', 'Mistral / Meta', 'Meta', 'xAI', 'China Open'];
+const COMPANY_GROUPS = [
+  { id: 'Anthropic', label: 'Anthropic (Claude 2 → 4.5 / 4.6 / 4.7 / 4.8 → Opus 5.6)', logoKey: 'anthropic' },
+  { id: 'OpenAI', label: 'OpenAI (GPT-3.5 → o1 / o3 → GPT-5.4 → GPT-6.3 Astra)', logoKey: 'openai' },
+  { id: 'Google', label: 'Google (PaLM 2 → Gemini 1.0–4 → Gemma 4 Local)', logoKey: 'google' },
+  { id: 'DeepSeek', label: 'DeepSeek (R1 MIT → V4 Pro / V4.1 Flash)', logoKey: 'deepseek' },
+  { id: 'Qwen', label: 'Alibaba Qwen (Qwen 4 Max & 35B-A3B Local)', logoKey: 'qwen' },
+  { id: 'Mistral / Meta', label: 'Mistral AI — Europa (7B → Large 4 / Mistral 5)', logoKey: 'mistral' },
+  { id: 'Meta', label: 'Meta Llama (Llama 3.1 → Llama 4)', logoKey: 'meta' },
+  { id: 'xAI', label: 'xAI (Grok 4.7)', logoKey: 'xai' },
+  { id: 'China Open', label: 'Otros China (GLM-5.4, Kimi K3.1, MiniMax-M2.7)', logoKey: 'kimi' }
+];
 
 function getModelById(id) {
   return AI_MODELS.find((m) => m.id === id);
+}
+
+function getPricingBadge(m) {
+  if (m.pcDownload.available) {
+    return { cls: 'tag-open', text: 'Gratis / Open Source (PC)' };
+  }
+  const costStr = (m.specs.costOrVram || '').toLowerCase();
+  if (costStr.includes('0.60') || costStr.includes('económic') || costStr.includes('helium') || costStr.includes('mini')) {
+    return { cls: 'tag-reasoning', text: 'De Pago (Generalista Económico)' };
+  }
+  return { cls: 'tag-prop', text: 'De Pago (Cerrado / Flagship)' };
+}
+
+function classifyModernRelation(m, refModel) {
+  const avgM =
+    (m.metrics.logicReasoning + m.metrics.codingFullstack + m.metrics.hallucinationControl + m.metrics.scientificAnalysis) / 4;
+  const avgRef =
+    (refModel.metrics.logicReasoning + refModel.metrics.codingFullstack + refModel.metrics.hallucinationControl + refModel.metrics.scientificAnalysis) / 4;
+
+  if (m.pcDownload.available) {
+    return avgM >= avgRef ? 'Open Source / Gratis · Supera o iguala' : 'Open Source / Gratis · Alternativa local';
+  }
+  if (avgM > avgRef + 1) {
+    return 'Supera en todos sus términos (Flagship)';
+  }
+  return 'Generalista actual · Mantiene calidad';
 }
 
 function renderRelatedCard(m, refModel, relationKind) {
   const diffLogic = m.metrics.logicReasoning - refModel.metrics.logicReasoning;
   const diffCode = m.metrics.codingFullstack - refModel.metrics.codingFullstack;
   const diffLabel = (val) => (val > 0 ? `+${val}` : `${val}`);
+  const pricing = getPricingBadge(m);
+  const relationLabel =
+    relationKind === 'modern' ? classifyModernRelation(m, refModel) : `Rival en su época (${m.releaseDate.split('(')[0].trim()})`;
 
   return `
-    <article class="related-model-card">
+    <article class="related-model-card animate-reveal">
       <div class="model-card-header">
         ${renderLogo(m.logoKey, 36)}
         <div class="model-card-title">
           <h4>${m.name}</h4>
-          <div class="model-provider-line">${m.provider} · ${m.regionLabel} · ${m.releaseDate}</div>
+          <div class="model-provider-line">${m.provider} · ${m.regionLabel} · <strong>${m.releaseDate}</strong></div>
         </div>
       </div>
 
       <div class="badge-row">
+        <span class="tag ${pricing.cls}">${pricing.text}</span>
         <span class="tag ${m.modality.isMultimodal ? 'tag-prop' : 'tag-region'}">
           ${m.modality.isMultimodal ? 'Multimodal' : 'Especializado'}
-        </span>
-        <span class="tag ${m.pcDownload.available ? 'tag-open' : 'tag-region'}">
-          ${m.pcDownload.available ? `PC: ${m.pcDownload.compressedQ4Size.split('·')[0].trim()}` : 'Solo Nube'}
         </span>
         <span class="tag tag-region">Alucinación: ${m.hallucinationLevel}</span>
       </div>
 
-      <p class="model-summary" style="font-size:13px">${m.capabilitySummary}</p>
+      <p class="model-summary" style="font-size:13px">${m.inDevelopmentSummary}</p>
 
       ${
         m.pcDownload.available
           ? `<div class="pc-mini-box">
-               <strong>Descarga PC:</strong> ${m.pcDownload.compressedQ4Size} <span class="table-sub">(Sin comprimir: ${m.pcDownload.fp16Size})</span>
+               <strong>Descarga PC:</strong> ${m.pcDownload.compressedQ4Size} <span class="table-sub">(FP16: ${m.pcDownload.fp16Size})</span>
              </div>`
           : ''
       }
@@ -51,9 +88,9 @@ function renderRelatedCard(m, refModel, relationKind) {
       </div>
 
       <div class="related-card-footer">
-        <span class="table-sub">${relationKind === 'modern' ? 'Actual 2026' : 'Rival de su época'}</span>
+        <span class="table-sub" style="font-weight:700">${relationLabel}</span>
         <button class="btn-primary btn-xs" type="button" data-select-explorer="${m.id}">
-          Explorar este modelo →
+          Explorar →
         </button>
       </div>
     </article>
@@ -61,128 +98,183 @@ function renderRelatedCard(m, refModel, relationKind) {
 }
 
 export function renderModelExplorerView(state) {
-  const activeFamily = state.explorerFamily || 'Todas';
-  const familyModels =
-    activeFamily === 'Todas' ? AI_MODELS : AI_MODELS.filter((m) => m.family === activeFamily);
-
   const selected =
     getModelById(state.selectedExplorerModel) ||
-    familyModels[0] ||
-    getModelById('claude-opus-5-0') ||
+    getModelById('claude-opus-4-6') ||
     AI_MODELS[0];
 
+  const pickerOpen = Boolean(state.pickerOpen);
+  const openGroup = state.openCompanyGroup || selected.family;
+  const modernFilter = state.modernFilter || 'all';
+
   const era = AI_ERAS.find((e) => e.id === selected.eraId);
+  const pricing = getPricingBadge(selected);
   const eraRivals = (selected.eraRivalIds || []).map(getModelById).filter(Boolean);
-  const modernSurpassers = (selected.surpassedByIds || []).map(getModelById).filter(Boolean);
+
+  const allModern = (selected.surpassedByIds || []).map(getModelById).filter(Boolean);
+  const filteredModern = allModern.filter((m) => {
+    if (modernFilter === 'open') return m.pcDownload.available;
+    if (modernFilter === 'paid') return !m.pcDownload.available;
+    return true;
+  });
 
   return `
     <section class="page-hero">
-      <h1>Explorador por Modelo: Selecciona 1 y Descubre Todo</h1>
+      <h1>Explorador por Modelo (Selector Plegable)</h1>
       <p>
-        Elige cualquier empresa y modelo (desde <strong>PaLM 2</strong> y <strong>GPT-3.5</strong> hasta <strong>Opus 5.0 / 5.6</strong>, <strong>Gemini 2.5 / 4</strong> o <strong>Qwen 4</strong>). Automáticamente se despliegan sus capacidades, si es multimodal o descargable en PC (con pesos comprimidos Q4 vs FP16), <strong>contra quién compitió en su época</strong> y <strong>qué modelos actuales ya lo igualan o sobrepasan</strong>.
+        Despliega el selector, elige un modelo por empresa y vuelve a plegarlo para leer sin ruido: verás su <strong>historia</strong>, si es <strong>multimodal o descargable en PC</strong> (pesos FP16 vs Q4 comprimido), <strong>quiénes lo contrastaron en su época con fecha</strong> y <strong>qué modelos actuales (de pago y gratuitos/abiertos) ya lo superan o mantienen su calidad</strong>.
       </p>
     </section>
 
-    <!-- Paso 1: Elegir Empresa / Familia -->
-    <div class="explorer-selector-panel">
-      <div class="selector-step-label">1. Filtra por empresa o familia (opcional)</div>
-      <div class="era-tabs" role="tablist" aria-label="Filtrar modelos por empresa">
-        ${FAMILIES.map(
-          (fam) => `
-          <button class="era-tab" type="button" data-explorer-family="${fam}" aria-pressed="${activeFamily === fam}">
-            ${fam}
-          </button>`
-        ).join('')}
+    <!-- Selector Encapsulado Plegable / Desplegable -->
+    <section class="collapsible-picker" aria-label="Selector plegable de modelos">
+      <div class="picker-bar">
+        <div class="picker-bar-current">
+          ${renderLogo(selected.logoKey, 34)}
+          <div>
+            <div class="picker-bar-eyebrow">Modelo seleccionado · ${selected.family}</div>
+            <strong>${selected.name}</strong> <span class="era-meta-mono">(${selected.releaseDate.split('(')[0].trim()})</span>
+          </div>
+        </div>
+        <div class="picker-bar-actions">
+          <button
+            class="btn-primary btn-xs"
+            type="button"
+            data-toggle-picker="true"
+            aria-expanded="${pickerOpen}"
+          >
+            ${pickerOpen ? 'Plegar catálogo ▴' : `Cambiar modelo (${AI_MODELS.length}) ▾`}
+          </button>
+          <button class="btn-secondary btn-xs" type="button" data-nav="visual-timeline">
+            Ver Línea Gráfica →
+          </button>
+        </div>
       </div>
 
-      <div class="selector-step-label" style="margin-top:10px">2. Toca un modelo para desplegar su radiografía, rivales de su época y sucesores actuales</div>
-      <div class="model-picker-chips" role="listbox" aria-label="Seleccionar modelo a explorar">
-        ${familyModels
-          .map(
-            (m) => `
-          <button
-            class="model-chip-btn"
-            type="button"
-            data-select-explorer="${m.id}"
-            aria-pressed="${m.id === selected.id}"
-          >
-            ${renderLogo(m.logoKey, 20)}
-            <span>${m.name}</span>
-            <small>${m.releaseDate.split('(')[0].trim()}</small>
-          </button>`
-          )
-          .join('')}
-      </div>
-    </div>
+      ${
+        pickerOpen
+          ? `
+        <div class="picker-drawer animate-reveal">
+          <p class="table-sub" style="margin:0 0 10px">
+            Toca una empresa para abrir su carpeta y selecciona un modelo (el selector se plegará automáticamente para mostrar su análisis):
+          </p>
+          <div class="company-accordions">
+            ${COMPANY_GROUPS.map((grp) => {
+              const items = AI_MODELS.filter((m) => m.family === grp.id);
+              if (!items.length) return '';
+              const isExpanded = openGroup === grp.id;
+              return `
+                <div class="company-acc ${isExpanded ? 'is-open' : ''}">
+                  <button
+                    class="company-acc-trigger"
+                    type="button"
+                    data-toggle-company="${grp.id}"
+                    aria-expanded="${isExpanded}"
+                  >
+                    <span class="company-acc-left">
+                      ${renderLogo(grp.logoKey, 24)}
+                      <span>${grp.label}</span>
+                    </span>
+                    <span class="company-acc-meta">
+                      <span class="mini-pill">${items.length}</span>
+                      <span>${isExpanded ? '▴' : '▾'}</span>
+                    </span>
+                  </button>
+                  ${
+                    isExpanded
+                      ? `
+                    <div class="company-acc-body animate-reveal">
+                      ${items
+                        .map(
+                          (m) => `
+                        <button
+                          class="acc-model-row"
+                          type="button"
+                          data-select-explorer="${m.id}"
+                          aria-pressed="${m.id === selected.id}"
+                        >
+                          <span class="acc-model-name">
+                            <strong>${m.name}</strong>
+                            <small>${m.releaseDate}</small>
+                          </span>
+                          <span class="acc-model-tags">
+                            <span class="mini-pill">${m.pcDownload.available ? 'PC Open' : 'Nube'}</span>
+                            <span class="mini-pill">Lógica ${m.metrics.logicReasoning}</span>
+                          </span>
+                        </button>`
+                        )
+                        .join('')}
+                    </div>`
+                      : ''
+                  }
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`
+          : ''
+      }
+    </section>
 
     <!-- Radiografía Completa del Modelo Elegido -->
-    <section class="explorer-main-card" aria-label="Ficha completa del modelo seleccionado">
+    <section class="explorer-main-card animate-reveal" aria-label="Ficha completa del modelo seleccionado">
       <div class="explorer-main-header">
         <div class="model-card-header">
           ${renderLogo(selected.logoKey, 52)}
           <div class="model-card-title">
             <h2>${selected.name}</h2>
             <div class="model-provider-line">
-              ${selected.provider} · ${selected.regionLabel} · Lanzamiento: <strong>${selected.releaseDate}</strong>
+              ${selected.provider} · ${selected.regionLabel} · Fecha: <strong>${selected.releaseDate}</strong>
             </div>
           </div>
         </div>
         <div class="badge-row">
+          <span class="tag ${pricing.cls}">${pricing.text}</span>
           <span class="tag ${selected.modality.isMultimodal ? 'tag-prop' : 'tag-region'}">
-            ${selected.modality.isMultimodal ? 'Multimodal' : 'Especializado (No multimodal)'}
-          </span>
-          <span class="tag ${selected.pcDownload.available ? 'tag-open' : 'tag-region'}">
-            ${selected.pcDownload.available ? 'Abierto · Descargable en PC' : 'Propietario · Solo Nube'}
+            ${selected.modality.isMultimodal ? 'Multimodal' : 'Especializado'}
           </span>
           ${selected.isReasoning ? '<span class="tag tag-reasoning">Razonamiento</span>' : ''}
           <span class="tag ${selected.status === 'Retirado' ? 'tag-status-retired' : 'tag-open'}">${selected.status}</span>
         </div>
       </div>
 
-      <div class="explorer-info-grid">
-        <div class="explorer-info-box">
-          <strong>Qué hizo en su época (${era ? era.shortLabel : ''})</strong>
-          <p>${selected.inDevelopmentSummary}</p>
-          <p style="margin-top:6px">${selected.capabilitySummary}</p>
-        </div>
+      <!-- Breve historia destacada -->
+      <div class="story-callout">
+        <strong>Breve historia — Qué ocurrió con ${selected.name} (${era ? era.shortLabel : ''})</strong>
+        <p>${selected.inDevelopmentSummary} ${selected.capabilitySummary}</p>
+        <p style="margin-top:6px;color:var(--color-muted-text)"><strong>Situación actual (Dic 2026):</strong> ${selected.whatItDoesNow || selected.contemporaries}</p>
+      </div>
 
+      <!-- Modalidad + Descarga en PC / Compresión -->
+      <div class="explorer-info-grid" style="margin-top:12px">
         <div class="explorer-info-box">
-          <strong>Qué hace hoy (Dic 2026)</strong>
-          <p>${selected.whatItDoesNow || selected.contemporaries}</p>
-          <div class="model-date-line" style="margin-top:8px">
+          <strong>Modalidad y Capacidades Soportadas</strong>
+          <div style="font-weight:700;margin-bottom:6px">${selected.modality.label}</div>
+          <div class="badge-row" style="margin-bottom:8px">
+            ${selected.modality.supports.map((s) => `<span class="mini-pill">${s}</span>`).join('')}
+          </div>
+          <div class="model-date-line">
             <span>⏱ Fase: ${selected.phaseDuration}</span>
             <span>📄 Contexto: ${selected.specs.context}</span>
             <span>⚠️ Alucinación: ${selected.hallucinationLevel}</span>
           </div>
         </div>
-      </div>
-
-      <!-- Bloque Multimodalidad + Pesos PC / Compresión -->
-      <div class="explorer-info-grid" style="margin-top:12px">
-        <div class="explorer-info-box">
-          <strong>Tipo de Modelo: Multimodalidad</strong>
-          <div style="font-weight:700;margin-bottom:6px">${selected.modality.label}</div>
-          <div class="badge-row">
-            ${selected.modality.supports.map((s) => `<span class="mini-pill">${s}</span>`).join('')}
-          </div>
-        </div>
 
         <div class="explorer-info-box ${selected.pcDownload.available ? 'is-pc-open' : ''}">
-          <strong>Descarga en PC, Pesos y Compresión</strong>
+          <strong>Descarga en PC, Pesos y Compresión (FP16 vs Q4)</strong>
           <div class="pc-spec-grid">
             <div><span class="table-sub">Parámetros:</span> <strong>${selected.pcDownload.params}</strong></div>
             <div><span class="table-sub">Sin comprimir (FP16):</span> <strong>${selected.pcDownload.fp16Size}</strong></div>
             <div><span class="table-sub">Comprimido (Q4/Q8):</span> <strong>${selected.pcDownload.compressedQ4Size}</strong></div>
             <div><span class="table-sub">Hardware / PC:</span> <strong>${selected.pcDownload.hardware}</strong></div>
           </div>
-          <p style="margin-top:6px;font-size:12.5px;color:var(--color-muted-text)">${selected.pcDownload.compressionNote} <strong>Para qué sirve:</strong> ${selected.pcDownload.bestFor}</p>
+          <p style="margin-top:6px;font-size:12.5px;color:var(--color-muted-text)">${selected.pcDownload.compressionNote} <strong>Uso ideal:</strong> ${selected.pcDownload.bestFor}</p>
         </div>
       </div>
 
       <!-- Métricas y usos reales -->
       <div class="explorer-info-grid" style="margin-top:12px">
         <div class="explorer-info-box">
-          <strong>Capacidades clave (índices orientativos)</strong>
+          <strong>Índices comparativos (orientativos)</strong>
           <div class="metrics-list" style="margin-top:6px">
             ${renderMetricBar('Análisis lógico', selected.metrics.logicReasoning)}
             ${renderMetricBar('Anti-alucinación', selected.metrics.hallucinationControl)}
@@ -200,10 +292,10 @@ export function renderModelExplorerView(state) {
       </div>
     </section>
 
-    <!-- Bloque Automático 1: Rivales de su momento -->
-    <section class="auto-section" aria-label="Rivales que compitieron en su momento">
+    <!-- Bloque Automático 1: Rivales que lo contrastaron en su época -->
+    <section class="auto-section" aria-label="Rivales que contrastaron en su época">
       <div class="auto-section-head">
-        <h2>1. Rivales que compitieron con ${selected.name} en su momento</h2>
+        <h2>1. Rivales que contrastaron a ${selected.name} en su época</h2>
         <span class="era-meta-mono">${era ? era.dateRange : selected.releaseDate} · ${eraRivals.length} modelos</span>
       </div>
       <div class="related-grid">
@@ -211,14 +303,23 @@ export function renderModelExplorerView(state) {
       </div>
     </section>
 
-    <!-- Bloque Automático 2: Modelos actuales que ya lo igualan o sobrepasan -->
-    <section class="auto-section" aria-label="Modelos actuales que ya igualan o sobrepasan a este modelo">
+    <!-- Bloque Automático 2: Modelos actuales (Pago y Gratis/Abiertos) que ya lo superan o mantienen su calidad -->
+    <section class="auto-section" aria-label="Modelos actuales que ya lo superan o mantienen su calidad">
       <div class="auto-section-head">
-        <h2>2. Modelos actuales (Dic 2026) a la altura o que ya sobrepasan a ${selected.name}</h2>
-        <span class="era-meta-mono">Nube + Descargables en PC · ${modernSurpassers.length} modelos</span>
+        <h2>2. Hoy (Dic 2026): Modelos que ya lo superan o mantienen su calidad</h2>
+        <span class="era-meta-mono">De pago, generalistas y gratis en PC · ${filteredModern.length} modelos</span>
+      </div>
+      <div class="filter-bar" style="margin-bottom:12px">
+        <button class="chip-btn" type="button" data-modern-filter="all" aria-pressed="${modernFilter === 'all'}">Todos (${allModern.length})</button>
+        <button class="chip-btn" type="button" data-modern-filter="paid" aria-pressed="${modernFilter === 'paid'}">De Pago / Cerrados</button>
+        <button class="chip-btn" type="button" data-modern-filter="open" aria-pressed="${modernFilter === 'open'}">Gratis / Open Source (PC)</button>
       </div>
       <div class="related-grid">
-        ${modernSurpassers.map((m) => renderRelatedCard(m, selected, 'modern')).join('')}
+        ${
+          filteredModern.length > 0
+            ? filteredModern.map((m) => renderRelatedCard(m, selected, 'modern')).join('')
+            : '<div class="empty-state">No hay modelos en este filtro; pulsa "Todos" para ver la lista completa.</div>'
+        }
       </div>
     </section>
   `;
