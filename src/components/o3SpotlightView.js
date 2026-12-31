@@ -140,6 +140,7 @@ export function renderO3SpotlightView(state = {}) {
     'openai-o1',
     'openai-o3',
     'gpt-5-family',
+    'gpt-5-4-thinking',
     'gpt-6-3-astra'
   ]
     .map(getModel)
@@ -151,6 +152,10 @@ export function renderO3SpotlightView(state = {}) {
     'claude-3-5-sonnet',
     'claude-3-7-sonnet',
     'claude-opus-4',
+    'claude-opus-4-5',
+    'claude-opus-4-6',
+    'claude-opus-4-7',
+    'claude-opus-4-8',
     'claude-opus-5-0',
     'claude-opus-5-6'
   ]

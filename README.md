@@ -55,11 +55,11 @@ flowchart LR
 
 | Vista | Qué permite hacer |
 |---|---|
-| **Explorar Modelo (1 clic)** | Eliges **un solo modelo** (ej. *Claude Opus 5.0*, *Gemini 2.5 Pro*, *PaLM 2*, *OpenAI o3*, *Qwen 4*) y automáticamente se despliega su radiografía, si es **multimodal o especializado**, sus **pesos descargables en PC** (FP16 sin comprimir vs Q4 comprimido en GB y hardware requerido), **los rivales que compitieron en su época** y **los modelos actuales (Dic 2026) que ya lo igualan o sobrepasan**. |
+| **Explorar Modelo (Selector Plegable)** | Selector encapsulado en **carpetas plegables por empresa** que se cierra automáticamente al elegir un modelo (incluye **Claude 4.5, 4.6 hito, 4.7, 4.8, 5.0 y 5.6**, **GPT-3.5 → o3 → GPT-5.4 → Astra 6.3**, **PaLM 2 → Gemini 4**, **DeepSeek**, **Qwen**, **Mistral**, **MiniMax**). Muestra su **breve historia**, si es **multimodal**, **pesos descargables en PC (FP16 vs Q4)**, **rivales de su época con fecha** y **modelos actuales (de pago y gratis/open-source)** que ya lo superan o mantienen su calidad. |
+| **Línea Gráfica Animada** | Gráfico SVG interactivo de la evolución 2022–2026 con botón **▶ Reproducir evolución**, deslizador paso a paso, nodos clicables y espina cronológica animada para abrir el detalle o saltar directo a sus rivales. |
 | **Por Habilidad** | Filtra automáticamente los mejores modelos por **Habilidad Analítica**, **Programación Full-Stack/BD**, **Multimodal (Visión/Audio/Video/3D)**, **Ciencia/Lab/Economía**, **Descargables en PC** y **Agentes**, con filtros rápidos de PC local y multimodalidad. |
-| **Cuadros por Familia** | Matriz cronológica **OpenAI vs Claude/Opus vs Gemini vs Open Source** por época y linajes completos (`GPT-3.5 → Astra 6.3`, `Claude 2 → Opus 5.6`, `PaLM 2 → Gemini 4`). En celular se adapta a tarjetas sin scroll incómodo. |
-| **Fases & Catálogo** | Explorador completo de las 5 fases históricas (2022–2026) con filtros por región (EE.UU., China, Europa), Open Source / HF y búsqueda global. |
-| **Casos Reales y EOS** | Evaluación en desarrollo Full-Stack + BD en tiempo real, ciencia/laboratorio, economía y documentación de evidencia EOS 4.5.0. |
+| **Cuadros por Familia** | Matriz cronológica **OpenAI vs Claude/Opus vs Gemini vs Open Source** por época y linajes completos (`GPT-3.5 → Astra 6.3`, `Claude 2 → 4.5/4.6/4.7/4.8 → Opus 5.6`, `PaLM 2 → Gemini 4`). En celular se adapta a tarjetas sin scroll incómodo. |
+| **Catálogo, Casos Reales y EOS** | Búsqueda global, filtros por región/licencia, casos prácticos Full-Stack/Ciencia/Economía y documentación EOS 4.5.0. |
 
 ### Referencia Rápida: Modelos Open-Weight Descargables en PC (Pesos y Compresión)
 

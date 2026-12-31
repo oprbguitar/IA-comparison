@@ -649,6 +649,52 @@ export const AI_MODELS = [
     specs: { context: '400K', costOrVram: '$4 / $20 por 1M (Sol)', ecosystem: 'Propietario · OpenAI' }
   },
   {
+    id: 'gpt-5-4-thinking',
+    name: 'GPT-5.4 Thinking / mini',
+    provider: 'OpenAI',
+    family: 'OpenAI',
+    logoKey: 'openai',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'proprietary',
+    licenseLabel: 'Propietario (De Pago)',
+    localRunnable: false,
+    localNote: 'Solo nube (ChatGPT, API y Codex)',
+    eraId: 'era-4',
+    releaseDate: '5 Mar 2026 (Thinking) · 17 Mar 2026 (mini/nano)',
+    phaseDuration: '~4 meses antes de GPT-5.6 Sol/Terra',
+    status: 'Activo',
+    isReasoning: true,
+    modality: {
+      isMultimodal: true,
+      label: 'Multimodal + Razonamiento y Codex',
+      supports: ['Texto', 'Imagen', 'Código Codex', 'Agentes']
+    },
+    pcDownload: {
+      available: false,
+      params: 'Cerrado (Thinking / mini / nano)',
+      fp16Size: 'No descargable',
+      compressedQ4Size: 'No disponible',
+      compressionNote: 'Disponible vía API y ChatGPT con versiones mini/nano de bajo costo.',
+      hardware: 'Nube OpenAI',
+      bestFor: 'Rival directo de Claude Opus 4.6 y 4.7 en flujos de trabajo agénticos y programación.'
+    },
+    skills: ['analytic', 'coding', 'multimodal', 'agents'],
+    eraRivalIds: ['claude-opus-4-6', 'claude-opus-4-7', 'gemini-3-pro', 'deepseek-v4'],
+    surpassedByIds: ['gpt-6-3-astra', 'claude-opus-5-6', 'gemini-4-carbon', 'deepseek-v4', 'qwen-4-ecosystem'],
+    inDevelopmentSummary: 'Reunió los avances de razonamiento, programación en Codex y flujos de trabajo con agentes; 12 días después sumó versiones mini y nano rápidas.',
+    capabilitySummary: 'Respuesta inmediata de OpenAI al hito de Claude Opus 4.6 (febrero 2026), destacando en eficiencia y flujos agénticos.',
+    whatItDoesNow: 'Superado por GPT-6.3 Astra y Claude Opus 5.6; en costo/velocidad hoy compite contra DeepSeek V4.1 Flash y Qwen 4.',
+    contemporaries: 'Contrastó directamente a Claude Opus 4.6 / Sonnet 4.6, Claude 4.7 y Gemini 3.1 Pro en marzo–abril 2026.',
+    hallucinationLevel: 'Baja',
+    metrics: { logicReasoning: 93, hallucinationControl: 89, codingFullstack: 93, scientificAnalysis: 92, agenticAutonomy: 92 },
+    realWorldCapabilities: {
+      programming: 'Excelente en Codex para proyectos full-stack, pruebas y depuración multi-archivo.',
+      scienceAndDocs: 'Análisis económico y técnico preciso con versiones mini/nano para alto volumen.'
+    },
+    specs: { context: '400K', costOrVram: 'De Pago (mini/nano económicos)', ecosystem: 'Propietario · OpenAI' }
+  },
+  {
     id: 'gpt-6-3-astra',
     name: 'GPT-6.3 Astra',
     provider: 'OpenAI',
@@ -925,6 +971,190 @@ export const AI_MODELS = [
       scienceAndDocs: 'Revisión científica y económica fiable sin inventar fuentes.'
     },
     specs: { context: '200K', costOrVram: '$15 / $75 (Opus 4)', ecosystem: 'Propietario · Anthropic' }
+  },
+  {
+    id: 'claude-opus-4-5',
+    name: 'Claude Opus 4.5 & Sonnet 4.5',
+    provider: 'Anthropic',
+    family: 'Anthropic',
+    logoKey: 'anthropic',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'proprietary',
+    licenseLabel: 'Propietario (De Pago)',
+    localRunnable: false,
+    localNote: 'Solo nube',
+    eraId: 'era-4',
+    releaseDate: '29 Sep 2025 (Sonnet) · 24 Nov 2025 (Opus 4.5)',
+    phaseDuration: '~2.5 meses antes del hito 4.6',
+    status: 'Activo',
+    isReasoning: true,
+    modality: {
+      isMultimodal: true,
+      label: 'Multimodal + Infinite Chats y Hojas de Cálculo',
+      supports: ['Texto', 'Imagen', 'Código', 'Hojas de cálculo / Oficina']
+    },
+    pcDownload: {
+      available: false,
+      params: 'Cerrado',
+      fp16Size: 'No descargable',
+      compressedQ4Size: 'No disponible',
+      compressionNote: 'Solo nube (API / Claude.ai).',
+      hardware: 'Nube Anthropic',
+      bestFor: 'Introdujo Infinite Chats para evitar cortes de ventana de contexto y dio un salto en código y oficina.'
+    },
+    skills: ['analytic', 'coding', 'science', 'agents'],
+    eraRivalIds: ['gpt-5-family', 'gemini-3-pro', 'deepseek-r1', 'llama-4'],
+    surpassedByIds: ['claude-opus-5-6', 'gpt-6-3-astra', 'gemini-4-carbon', 'deepseek-v4', 'qwen-4-ecosystem', 'mistral-large-4-v5'],
+    inDevelopmentSummary: 'Anthropic estrenó "Infinite Chats" para eliminar errores por límite de contexto y mejoró notablemente la generación de hojas de cálculo y código.',
+    capabilitySummary: 'Puente clave de finales de 2025: elevó la fiabilidad en tareas de oficina y desarrollo respecto a Opus 4.',
+    whatItDoesNow: 'Superado en todo por Claude 4.6–5.6, GPT-6.3 Astra y Gemini 4; hoy modelos abiertos gratuitos en PC como Qwen4-35B-A3B (~20 GB Q4) y DeepSeek V4.1 ($0.08/1M) igualan o superan su calidad.',
+    contemporaries: 'Compitió contra GPT-5 (Ago 2025), Gemini 3 Pro Preview (Nov 2025) y Llama 4.',
+    hallucinationLevel: 'Baja',
+    metrics: { logicReasoning: 92, hallucinationControl: 89, codingFullstack: 93, scientificAnalysis: 91, agenticAutonomy: 91 },
+    realWorldCapabilities: {
+      programming: 'Gran estabilidad en sesiones largas gracias a Infinite Chats y edición multi-archivo.',
+      scienceAndDocs: 'Creación y auditoría de hojas de cálculo financieras y reportes técnicos.'
+    },
+    specs: { context: '200K + Infinite Chats', costOrVram: 'De Pago · API Anthropic', ecosystem: 'Propietario · Anthropic' }
+  },
+  {
+    id: 'claude-opus-4-6',
+    name: 'Claude Opus 4.6 & Sonnet 4.6',
+    provider: 'Anthropic',
+    family: 'Anthropic',
+    logoKey: 'anthropic',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'proprietary',
+    licenseLabel: 'Propietario (De Pago · Hito)',
+    localRunnable: false,
+    localNote: 'Solo nube',
+    eraId: 'era-4',
+    releaseDate: '5 Feb 2026 (Opus 4.6) · 17 Feb 2026 (Sonnet 4.6)',
+    phaseDuration: '~2.5 meses como referente agéntico (activo hasta Feb 2027)',
+    status: 'Activo (Hito 2026)',
+    isReasoning: true,
+    modality: {
+      isMultimodal: true,
+      label: 'Multimodal + Agent Teams + 1M Contexto + Office',
+      supports: ['Texto (1M)', 'Visión / Computer Use', 'Agent Teams', 'Excel & PowerPoint', 'Código']
+    },
+    pcDownload: {
+      available: false,
+      params: 'Cerrado (Opus 4.6 y Sonnet 4.6 a 5× menos costo)',
+      fp16Size: 'No descargable',
+      compressedQ4Size: 'No disponible',
+      compressionNote: 'Sonnet 4.6 democratizó casi el nivel de Opus a 5× menor precio.',
+      hardware: 'Nube Anthropic / Bedrock / Vertex',
+      bestFor: 'Marcó un hito en equipos de agentes (Agent Teams), contexto de 1M tokens, finanzas y programación autónoma.'
+    },
+    skills: ['analytic', 'coding', 'multimodal', 'science', 'agents'],
+    eraRivalIds: ['gpt-5-4-thinking', 'gemini-3-pro', 'deepseek-v4', 'minimax-m2-7'],
+    surpassedByIds: ['claude-opus-5-6', 'gpt-6-3-astra', 'gemini-4-carbon', 'deepseek-v4', 'qwen-4-ecosystem', 'mistral-large-4-v5'],
+    inDevelopmentSummary: 'HITO HISTÓRICO de febrero 2026: estrenó Agent Teams (equipos de agentes coordinados), ventana de 1 millón de tokens e integración directa con Excel y PowerPoint.',
+    capabilitySummary: 'Lideró la industria en agentic coding, computer use, búsqueda y finanzas. Sonnet 4.6 (17 Feb) sorprendió al superar en preferencia a Opus 4.5 costando 5× menos.',
+    whatItDoesNow: 'Superado en todos sus términos por Claude Opus 5.6, GPT-6.3 Astra y Gemini 4 Carbon. En opciones más generalistas o gratuitas/open-source, DeepSeek V4.1 Flash ($0.08/1M) y Qwen4-35B-A3B (gratis en PC, ~20 GB Q4) ya mantienen un nivel competitivo.',
+    contemporaries: 'Contrastó directamente contra GPT-5.4 Thinking (5 Mar 2026), Gemini 3.1 Pro (19 Feb 2026) y el lanzamiento de DeepSeek V4 (Abr 2026).',
+    hallucinationLevel: 'Baja',
+    metrics: { logicReasoning: 94, hallucinationControl: 91, codingFullstack: 95, scientificAnalysis: 93, agenticAutonomy: 94 },
+    realWorldCapabilities: {
+      programming: 'Coordinaba equipos de agentes para construir frontend, backend, BD en tiempo real y pruebas en paralelo.',
+      scienceAndDocs: 'Referente en finanzas, Excel/PowerPoint automatizados y análisis de expedientes de hasta 1M tokens.'
+    },
+    specs: { context: '1,000,000 tokens', costOrVram: 'De Pago (Sonnet 4.6 5× más barato)', ecosystem: 'Propietario · Anthropic' }
+  },
+  {
+    id: 'claude-opus-4-7',
+    name: 'Claude Opus 4.7',
+    provider: 'Anthropic',
+    family: 'Anthropic',
+    logoKey: 'anthropic',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'proprietary',
+    licenseLabel: 'Propietario (De Pago)',
+    localRunnable: false,
+    localNote: 'Solo nube',
+    eraId: 'era-4',
+    releaseDate: '16 Abr 2026',
+    phaseDuration: '~6 semanas (rápidamente sucedido por 4.8)',
+    status: 'Activo',
+    isReasoning: true,
+    modality: {
+      isMultimodal: true,
+      label: 'Multimodal + Nuevo Tokenizador + Ingeniería Avanzada',
+      supports: ['Texto (1M)', 'Imagen', 'Código avanzado', 'Agentes']
+    },
+    pcDownload: {
+      available: false,
+      params: 'Cerrado (estrenó nuevo tokenizador)',
+      fp16Size: 'No descargable',
+      compressedQ4Size: 'No disponible',
+      compressionNote: 'Estrenó el nuevo tokenizador usado luego en 4.8 y serie 5.',
+      hardware: 'Nube Anthropic',
+      bestFor: 'Tareas muy difíciles de ingeniería de software, aunque recordado por sus rechazos excesivos.'
+    },
+    skills: ['analytic', 'coding', 'agents'],
+    eraRivalIds: ['gpt-5-4-thinking', 'deepseek-v4', 'gemini-3-pro', 'minimax-m2-7'],
+    surpassedByIds: ['claude-opus-4-8', 'claude-opus-5-6', 'gpt-6-3-astra', 'gemini-4-carbon', 'deepseek-v4', 'qwen-4-ecosystem'],
+    inDevelopmentSummary: 'Mejora sobre Opus 4.6 en ingeniería de software extrema con un nuevo tokenizador, pero generó polémica en la comunidad por filtros demasiado estrictos.',
+    capabilitySummary: 'Muy potente en problemas técnicos duros, pero usuarios de Claude Code reportaron un pico de rechazos injustificados en abril 2026, lo que aceleró la salida de 4.8.',
+    whatItDoesNow: 'Superado rápidamente por Opus 4.8 (May 2026) y por toda la frontera de Dic 2026 (Opus 5.6, GPT-6.3 Astra, Gemini 4, DeepSeek V4.1).',
+    contemporaries: 'Compitió en abril 2026 contra GPT-5.4 Thinking, DeepSeek V4 Preview (24 Abr 2026) y Gemini 3.1 Pro.',
+    hallucinationLevel: 'Baja',
+    metrics: { logicReasoning: 94, hallucinationControl: 92, codingFullstack: 95, scientificAnalysis: 93, agenticAutonomy: 92 },
+    realWorldCapabilities: {
+      programming: 'Resolvía bugs de arquitectura muy complejos, aunque ocasionalmente frenaba tareas benignas por falsos positivos de seguridad.',
+      scienceAndDocs: 'Alto rigor técnico y matemático con bajo índice de alucinación.'
+    },
+    specs: { context: '1,000,000 tokens', costOrVram: 'De Pago · API Anthropic', ecosystem: 'Propietario · Anthropic' }
+  },
+  {
+    id: 'claude-opus-4-8',
+    name: 'Claude Opus 4.8',
+    provider: 'Anthropic',
+    family: 'Anthropic',
+    logoKey: 'anthropic',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'proprietary',
+    licenseLabel: 'Propietario (De Pago)',
+    localRunnable: false,
+    localNote: 'Solo nube',
+    eraId: 'era-4',
+    releaseDate: '28 May 2026',
+    phaseDuration: '~3 meses antes de la serie Claude 5',
+    status: 'Activo',
+    isReasoning: true,
+    modality: {
+      isMultimodal: true,
+      label: 'Multimodal + Multi-Subagente + Auto-verificación',
+      supports: ['Texto (1M)', 'Imagen', 'Subagentes Claude Code', 'Modo rápido económico']
+    },
+    pcDownload: {
+      available: false,
+      params: 'Cerrado ($5 / $25 por 1M tokens)',
+      fp16Size: 'No descargable',
+      compressedQ4Size: 'No disponible',
+      compressionNote: 'Introdujo un modo rápido más barato y mejor auto-verificación.',
+      hardware: 'Nube Anthropic',
+      bestFor: 'Agentes de programación de horizonte largo coordinando múltiples subagentes.'
+    },
+    skills: ['analytic', 'coding', 'science', 'agents'],
+    eraRivalIds: ['gpt-5-family', 'gpt-5-4-thinking', 'deepseek-v4', 'gemini-3-pro'],
+    surpassedByIds: ['claude-opus-5-6', 'gpt-6-3-astra', 'gemini-4-carbon', 'deepseek-v4', 'qwen-4-ecosystem'],
+    inDevelopmentSummary: 'Lanzado menos de 2 meses después de 4.7: corrigió los falsos rechazos, añadió auto-verificación más sólida y flujos en Claude Code para coordinar muchos subagentes.',
+    capabilitySummary: 'Culminación de la serie Claude 4: excelente balance entre confiabilidad, velocidad en modo rápido y proyectos largos de ingeniería.',
+    whatItDoesNow: 'Superado por Claude Opus 5.6 (a menor precio: $4/$20 vs $5/$25), GPT-6.3 Astra y Gemini 4 Carbon; en open-weight, DeepSeek V4 Pro y Qwen 4 Max compiten en su rango.',
+    contemporaries: 'Compitió contra GPT-5.4 / GPT-5.6 Sol (Jul 2026), DeepSeek V4 y Gemini 3.1 Pro.',
+    hallucinationLevel: 'Muy Baja',
+    metrics: { logicReasoning: 95, hallucinationControl: 93, codingFullstack: 96, scientificAnalysis: 94, agenticAutonomy: 95 },
+    realWorldCapabilities: {
+      programming: 'Orquestaba múltiples subagentes en repositorios grandes con auto-verificación de pruebas.',
+      scienceAndDocs: 'Auditoría documental empresarial y científica de muy alta consistencia.'
+    },
+    specs: { context: '1,000,000 tokens', costOrVram: '$5 / $25 por 1M tokens', ecosystem: 'Propietario · Anthropic' }
   },
   {
     id: 'claude-opus-5-0',
@@ -1433,5 +1663,51 @@ export const AI_MODELS = [
       scienceAndDocs: 'Lectura de informes financieros extensos y expedientes largos.'
     },
     specs: { context: '256K – 1M', costOrVram: 'Pesos abiertos HF · 40–180 GB Q4', ecosystem: 'Hugging Face · China Open' }
+  },
+  {
+    id: 'minimax-m2-7',
+    name: 'MiniMax-M2.7 (Highspeed)',
+    provider: 'MiniMax',
+    family: 'China Open',
+    logoKey: 'qwen',
+    region: 'cn',
+    regionLabel: 'China',
+    licenseType: 'proprietary',
+    licenseLabel: 'API Económica (Generalista Veloz)',
+    localRunnable: false,
+    localNote: 'API comercial económica ($0.60 / $2.40 por 1M)',
+    eraId: 'era-5',
+    releaseDate: '2026',
+    phaseDuration: 'Fase actual (generalista rápido)',
+    status: 'Frontera Actual',
+    isReasoning: true,
+    modality: {
+      isMultimodal: true,
+      label: 'Multimodal Veloz (Texto, Audio/Voz, Código)',
+      supports: ['Texto (204K)', 'Código rápido', 'Audio/Voz', 'Agentes']
+    },
+    pcDownload: {
+      available: false,
+      params: 'MoE optimizado para alta velocidad',
+      fp16Size: 'Servicio API (no descarga directa)',
+      compressedQ4Size: 'No aplica (API $0.60 / $2.40)',
+      compressionNote: 'Pensado como generalista de pago ultrabarato y alta velocidad.',
+      hardware: 'Nube MiniMax / OpenRouter',
+      bestFor: 'Aplicaciones en tiempo real, chatbots de alto tráfico y código ágil a muy bajo costo.'
+    },
+    skills: ['coding', 'multimodal', 'agents'],
+    eraRivalIds: ['claude-opus-4-6', 'gpt-5-4-thinking', 'deepseek-v4', 'qwen-4-ecosystem'],
+    surpassedByIds: ['gpt-6-3-astra', 'claude-opus-5-6', 'gemini-4-carbon', 'deepseek-v4'],
+    inDevelopmentSummary: 'Modelo chino de alta velocidad con 204K de contexto y salida muy rápida a $0.60/$2.40 por millón de tokens.',
+    capabilitySummary: 'Alternativa generalista de pago muy económica que mantiene gran parte de la calidad de modelos flagship de principios de 2026 a una fracción del precio.',
+    whatItDoesNow: 'Muy popular en routers API (OpenRouter) para flujos rápidos de producto y agentes económicos.',
+    contemporaries: 'Compite contra DeepSeek V4.1 Flash, Qwen 4 Flash, Gemini Helium y GPT-5.4 mini.',
+    hallucinationLevel: 'Baja-Media',
+    metrics: { logicReasoning: 88, hallucinationControl: 84, codingFullstack: 89, scientificAnalysis: 86, agenticAutonomy: 87 },
+    realWorldCapabilities: {
+      programming: 'Generación muy rápida de frontend, endpoints y automatizaciones económicas.',
+      scienceAndDocs: 'Síntesis veloz de reportes extensos de hasta 204K tokens.'
+    },
+    specs: { context: '204,800 tokens', costOrVram: '$0.60 / $2.40 por 1M tokens', ecosystem: 'API · China' }
   }
 ];
