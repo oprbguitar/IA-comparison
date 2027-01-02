@@ -37,7 +37,13 @@ const SORT_DATES = {
   'qwen-4-ecosystem': '2026-11-16',
   'glm-kimi-gemma-local': '2026-12-02',
   'gpt-6-3-astra': '2026-12-10',
-  'claude-opus-5-6': '2026-12-21'
+  'claude-opus-5-6': '2026-12-21',
+  'grok-5-beta': '2026-12-31',
+  'openai-gpt-oss': '2025-08-05',
+  'microsoft-phi-4': '2024-12-12',
+  'ai2-olmo': '2025-06-15',
+  'nvidia-nemotron': '2025-10-15',
+  'qwen-3-coder': '2025-07-22'
 };
 
 const FAMILY_COLORS = {
@@ -46,6 +52,7 @@ const FAMILY_COLORS = {
   Google: '#2563eb',
   DeepSeek: '#1d4ed8',
   Qwen: '#0f766e',
+  'Open Source EE.UU.': '#15803d',
   'Mistral / Meta': '#ea580c',
   Meta: '#0284c7',
   xAI: '#64748b',

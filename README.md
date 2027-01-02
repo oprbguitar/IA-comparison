@@ -61,16 +61,28 @@ flowchart LR
 | **Cuadros por Familia** | Matriz cronológica **OpenAI vs Claude/Opus vs Gemini vs Open Source** por época y linajes completos (`GPT-3.5 → Astra 6.3`, `Claude 2 → 4.5/4.6/4.7/4.8 → Opus 5.6`, `PaLM 2 → Gemini 4`). En celular se adapta a tarjetas sin scroll incómodo. |
 | **Catálogo, Casos Reales y EOS** | Búsqueda global, filtros por región/licencia, casos prácticos Full-Stack/Ciencia/Economía y documentación EOS 4.5.0. |
 
-### Referencia Rápida: Modelos Open-Weight Descargables en PC (Pesos y Compresión)
+### Referencia Rápida: Modelos Open-Weight Descargables en PC (EE.UU., China y Europa)
 
-| Modelo Open-Weight | Parámetros | Sin Comprimir (FP16) | Comprimido (GGUF Q4) | Hardware PC Recomendado |
-|---|---|---:|---:|---|
-| **Gemma 4 (4B / 12B / 27B)** | 4B – 27B | 8 – 54 GB | **2.8 – 17 GB** | Laptop 8–16 GB RAM o GPU 24 GB |
-| **Mistral 5 Nano / Flash** | Compactos EU | 16 – 36 GB | **6 – 18 GB** | Laptop / GPU 8–24 GB |
-| **Qwen4-35B-A3B (MoE)** | 35B (3B activos) | ~70 GB | **~20–22 GB** | GPU 24 GB (RTX 4090/5090) o Mac 32 GB |
-| **DeepSeek-R1 Destilados** | 14B / 32B | 28 – 65 GB | **9 – 20 GB** | PC 16–24 GB VRAM |
-| **Llama 4 Scout (MoE)** | 109B (17B activos) | ~218 GB | **~62 GB** | Mac Studio 96–128 GB o 2×GPU |
-| **DeepSeek V4.1 Flash (MoE)** | 284B (13B activos) | ~568 GB | **~150–165 GB** | Mac Studio 192 GB / Servidor GPU |
+| Modelo Open Source / Open Weight | Origen y Licencia | Parámetros | FP16 (Sin comprimir) | Comprimido (Q4 / MXFP4) | Dónde Correrlo Local |
+|---|---|---|---:|---:|---|
+| **Gemma 4 (4B / 12B / 27B)** | EE.UU. (Google) | 4B – 27B | 8 – 54 GB | **2.8 – 17 GB** | [Hugging Face](https://huggingface.co/google) · [Ollama](https://ollama.com/library/gemma3) |
+| **Microsoft Phi-4 (14B)** | EE.UU. (MIT) | 14B | ~28 GB | **~8.5 GB** | [Hugging Face](https://huggingface.co/microsoft/phi-4) · [Ollama](https://ollama.com/library/phi4) |
+| **AI2 OLMo 2 / 3** | EE.UU. (100% Apache 2.0) | 7B / 13B / 32B | 14 – 64 GB | **4.5 – 19 GB** | [Hugging Face](https://huggingface.co/allenai) · [Ollama](https://ollama.com/library/olmo2) |
+| **OpenAI gpt-oss-20b / 120b** | EE.UU. (Apache 2.0) | 21B (3.6B act.) / 117B | 42 – 234 GB | **13 GB / 65 GB MXFP4** | [Hugging Face](https://huggingface.co/openai/gpt-oss-120b) · [Ollama](https://ollama.com/library/gpt-oss) |
+| **NVIDIA Nemotron (Nano/Super)** | EE.UU. (Open Weight) | 9B / 49B / 253B | 18 – 506 GB | **5.5 – 29 GB** | [Hugging Face](https://huggingface.co/nvidia) · [Ollama](https://ollama.com/library/nemotron) |
+| **Mistral 5 Nano / Flash & Large 4** | Europa (Francia) | Compactos / Large | 16 – 240+ GB | **6 – 18 GB (M5)** | [Hugging Face](https://huggingface.co/mistralai) · [Ollama](https://ollama.com/library/mistral-small) |
+| **Qwen3-Coder-30B-A3B** | China (Apache 2.0) | 30B (3B activos) | ~60 GB | **~18 GB** | [Hugging Face](https://huggingface.co/Qwen) · [Ollama](https://ollama.com/library/qwen3) |
+| **Qwen4-35B-A3B (MoE)** | China (HF #1) | 35B (3B activos) | ~70 GB | **~20–22 GB** | [Hugging Face](https://huggingface.co/Qwen) · [LM Studio](https://lmstudio.ai/) |
+| **DeepSeek-R1 Destilados / V4.1** | China (MIT / Open) | 14B–32B / 284B MoE | 28 – 568 GB | **9 – 20 GB / ~160 GB** | [Hugging Face](https://huggingface.co/deepseek-ai) · [Ollama](https://ollama.com/library/deepseek-r1) |
+| **Meta Llama 4 Scout (MoE)** | EE.UU. (Llama 4) | 109B (17B activos) | ~218 GB | **~62 GB** | [Hugging Face](https://huggingface.co/meta-llama) · [Ollama](https://ollama.com/library/llama4) |
+
+### Suscripciones (Ene 2027) y Herramientas para Correr Local
+
+- **ChatGPT (OpenAI):** Gratis · Plus `$20/mes` · Pro `$200/mes` (*GPT-6.3 Astra, GPT-5.4*)
+- **Claude (Anthropic):** Gratis · Pro `$20/mes` (`$200/año`) · Max `$100–$200/mes` (*Opus 5.6, Sonnet 5.6, 4.6–4.8*)
+- **Gemini (Google):** Gratis · AI Plus `$4.99/mes` · AI Pro `$19.99/mes` · AI Ultra `$99.99–$199.99/mes` (*Helium, Neon, Carbon*)
+- **Grok (xAI / SpaceXSI):** X Subscription `$8–$30/mes` · Ultra `$200/mes` (*Grok 4.7 general; **Grok 5 Beta** lanzado el 31 Dic 2026 por solicitud / próximamente en Ultra*)
+- **Correr modelos locales gratis ($0/mes):** [Ollama](https://ollama.com/library) · [LM Studio](https://lmstudio.ai/) · [Hugging Face Hub](https://huggingface.co/models) · [llama.cpp](https://github.com/ggml-org/llama.cpp) · [vLLM](https://docs.vllm.ai/)
 
 ---
 

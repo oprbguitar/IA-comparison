@@ -46,6 +46,139 @@ export const SKILL_CATEGORIES = [
   }
 ];
 
+export const SUBSCRIPTION_PLANS = [
+  {
+    provider: 'OpenAI (ChatGPT)',
+    logoKey: 'openai',
+    tiers: 'Gratis · Plus $20/mes · Pro $200/mes',
+    includes: 'GPT-6.3 Astra, GPT-5.4 Thinking, Codex, voz e imágenes.',
+    url: 'https://chatgpt.com/pricing'
+  },
+  {
+    provider: 'Anthropic (Claude)',
+    logoKey: 'anthropic',
+    tiers: 'Gratis · Pro $20/mes ($200/año) · Max $100–$200/mes',
+    includes: 'Claude Opus 5.6, Sonnet 5.6, Claude Code y proyectos 1M.',
+    url: 'https://claude.ai/pricing'
+  },
+  {
+    provider: 'Google (Gemini)',
+    logoKey: 'google',
+    tiers: 'Gratis · AI Plus $4.99/mes · AI Pro $19.99/mes · AI Ultra $99.99–$199.99/mes',
+    includes: 'Helium (Plus), Neon (Pro), Carbon (Ultra), Deep Research y Workspace.',
+    url: 'https://one.google.com/about/google-ai-plans/'
+  },
+  {
+    provider: 'xAI / SpaceXSI (Grok)',
+    logoKey: 'xai',
+    tiers: 'X Subscription $8–$30/mes (Premium $30) · Ultra $200/mes',
+    includes: 'Grok 4.7 general y Grok 5 Beta (acceso por solicitud / próximamente en Ultra).',
+    url: 'https://x.ai/grok'
+  },
+  {
+    provider: 'Modelos Open Source en PC',
+    logoKey: 'huggingface',
+    tiers: '$0/mes (Gratis en tu PC · Solo pagas tu hardware/luz)',
+    includes: 'Qwen 4, DeepSeek V4/R1, gpt-oss, Llama 4, Gemma 4, Mistral 5, Phi-4, OLMo.',
+    url: 'https://huggingface.co/models'
+  }
+];
+
+export const LOCAL_RUNNERS = [
+  {
+    name: 'Ollama',
+    type: 'Terminal (1 comando)',
+    platforms: 'Windows · macOS · Linux',
+    description: 'La forma más rápida de correr modelos locales (`ollama run qwen3`, `ollama run gpt-oss:20b`, `ollama run phi4`).',
+    url: 'https://ollama.com/library'
+  },
+  {
+    name: 'LM Studio',
+    type: 'App Gráfica (sin código)',
+    platforms: 'Windows · macOS · Linux',
+    description: 'Interfaz visual tipo ChatGPT para buscar pesos GGUF comprimidos (Q4/Q8) en Hugging Face y chatear 100% offline.',
+    url: 'https://lmstudio.ai/'
+  },
+  {
+    name: 'Hugging Face Hub',
+    type: 'Repositorio Oficial de Pesos',
+    platforms: 'Web · CLI · Transformers',
+    description: 'Descarga directa de pesos originales FP16 y cuantizaciones comunitarias (GGUF, AWQ, MXFP4).',
+    url: 'https://huggingface.co/models'
+  },
+  {
+    name: 'llama.cpp',
+    type: 'Motor C++ Alto Rendimiento',
+    platforms: 'CPU · NVIDIA · AMD · Apple Silicon',
+    description: 'Motor abierto que permite correr modelos comprimidos Q4/Q8 incluso en laptops sin GPU dedicada.',
+    url: 'https://github.com/ggml-org/llama.cpp'
+  },
+  {
+    name: 'vLLM',
+    type: 'Servidor Producción GPU',
+    platforms: 'Linux · Docker · Servidores',
+    description: 'Despliegue multi-usuario de alto rendimiento con API compatible con OpenAI para empresas.',
+    url: 'https://docs.vllm.ai/'
+  }
+];
+
+const MODEL_LINKS_MAP = {
+  'openai-gpt-oss': { hf: 'https://huggingface.co/openai/gpt-oss-120b', ollama: 'https://ollama.com/library/gpt-oss', official: 'https://github.com/openai/gpt-oss' },
+  'microsoft-phi-4': { hf: 'https://huggingface.co/microsoft/phi-4', ollama: 'https://ollama.com/library/phi4', official: 'https://huggingface.co/microsoft/phi-4' },
+  'ai2-olmo': { hf: 'https://huggingface.co/allenai', ollama: 'https://ollama.com/library/olmo2', official: 'https://allenai.org/olmo' },
+  'nvidia-nemotron': { hf: 'https://huggingface.co/nvidia', ollama: 'https://ollama.com/library/nemotron', official: 'https://build.nvidia.com/' },
+  'qwen-3-coder': { hf: 'https://huggingface.co/Qwen', ollama: 'https://ollama.com/library/qwen3', official: 'https://chat.qwen.ai/' },
+  'qwen-4-ecosystem': { hf: 'https://huggingface.co/Qwen', ollama: 'https://ollama.com/library/qwen3', official: 'https://chat.qwen.ai/' },
+  'deepseek-r1': { hf: 'https://huggingface.co/deepseek-ai/DeepSeek-R1', ollama: 'https://ollama.com/library/deepseek-r1', official: 'https://chat.deepseek.com/' },
+  'deepseek-v4': { hf: 'https://huggingface.co/deepseek-ai', ollama: 'https://ollama.com/search?q=deepseek', official: 'https://api-docs.deepseek.com/' },
+  'gemma-4-local': { hf: 'https://huggingface.co/google', ollama: 'https://ollama.com/library/gemma3', official: 'https://ai.google.dev/gemma' },
+  'llama-3-1-405b': { hf: 'https://huggingface.co/meta-llama', ollama: 'https://ollama.com/library/llama3.1', official: 'https://www.llama.com/' },
+  'llama-4': { hf: 'https://huggingface.co/meta-llama', ollama: 'https://ollama.com/library/llama4', official: 'https://www.llama.com/' },
+  'mistral-7b-llama2': { hf: 'https://huggingface.co/mistralai/Mistral-7B-v0.1', ollama: 'https://ollama.com/library/mistral', official: 'https://mistral.ai/' },
+  'mistral-large-4-v5': { hf: 'https://huggingface.co/mistralai', ollama: 'https://ollama.com/library/mistral-small', official: 'https://mistral.ai/models' },
+  'glm-kimi-gemma-local': { hf: 'https://huggingface.co/zai-org', ollama: 'https://ollama.com/library/glm4', official: 'https://www.kimi.com/' },
+  'grok-5-beta': { official: 'https://x.ai/grok' },
+  'grok-4-7': { official: 'https://docs.grok.com/developers/models' },
+  'gpt-6-3-astra': { official: 'https://developers.openai.com/api/docs/models' },
+  'claude-opus-5-6': { official: 'https://www.anthropic.com/claude/opus' },
+  'gemini-4-carbon': { official: 'https://aistudio.google.com/docs/models' }
+};
+
+export function getModelAccessMeta(m) {
+  const custom = MODEL_LINKS_MAP[m.id] || {};
+  let subscription = 'Solo API / Legado';
+  if (m.pcDownload.available) {
+    subscription = 'Gratis ($0/mes en PC) · API opcional económica';
+  } else if (m.family === 'OpenAI') {
+    subscription = 'ChatGPT Gratis / Plus $20/mes / Pro $200/mes';
+  } else if (m.family === 'Anthropic') {
+    subscription = 'Claude Gratis / Pro $20/mes / Max $100–$200/mes';
+  } else if (m.family === 'Google') {
+    subscription = 'Gemini Gratis / AI Plus $4.99 / Pro $19.99 / Ultra $99.99+';
+  } else if (m.family === 'xAI') {
+    subscription = m.id === 'grok-5-beta'
+      ? 'Beta cerrada por solicitud · Próximamente en Ultra $200/mes'
+      : 'X Subscription $8–$30/mes (Grok Premium $30) / Ultra $200';
+  } else if (m.id === 'minimax-m2-7') {
+    subscription = 'API por uso ($0.60/$2.40 por 1M) · OpenRouter';
+  }
+
+  const links = [];
+  if (m.pcDownload.available) {
+    links.push({ label: 'Hugging Face', url: custom.hf || 'https://huggingface.co/models' });
+    links.push({ label: 'Ollama', url: custom.ollama || 'https://ollama.com/library' });
+    links.push({ label: 'LM Studio', url: 'https://lmstudio.ai/' });
+  } else if (custom.official) {
+    links.push({ label: 'Web / API Oficial', url: custom.official });
+  }
+
+  return {
+    apiPrice: m.specs.costOrVram,
+    subscription,
+    links
+  };
+}
+
 export const AI_MODELS = [
   // ===================== GOOGLE (PRE-GEMINI → GEMINI 4) =====================
   {
@@ -1709,5 +1842,281 @@ export const AI_MODELS = [
       scienceAndDocs: 'Síntesis veloz de reportes extensos de hasta 204K tokens.'
     },
     specs: { context: '204,800 tokens', costOrVram: '$0.60 / $2.40 por 1M tokens', ecosystem: 'API · China' }
+  },
+  {
+    id: 'grok-5-beta',
+    name: 'Grok 5 (Beta)',
+    provider: 'xAI / SpaceXSI',
+    family: 'xAI',
+    logoKey: 'xai',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'proprietary',
+    licenseLabel: 'Propietario (Beta Cerrada)',
+    localRunnable: false,
+    localNote: 'Solo nube (acceso beta por solicitud)',
+    eraId: 'era-5',
+    releaseDate: '31 Dic 2026 (Beta Cerrada)',
+    phaseDuration: 'Recién anunciado (Ene 2027)',
+    status: 'Frontera Actual',
+    isReasoning: true,
+    modality: {
+      isMultimodal: true,
+      label: 'Multimodal + Razonamiento y Código (Colossus 2)',
+      supports: ['Texto', 'Código avanzado', 'Razonamiento', 'Conocimiento profesional']
+    },
+    pcDownload: {
+      available: false,
+      params: 'Cerrado (entrenado en Colossus 2)',
+      fp16Size: 'No descargable',
+      compressedQ4Size: 'No disponible',
+      compressionNote: 'Anunciado por Elon Musk el 30 Dic 2026 y publicado en beta cerrada el 31 Dic 2026.',
+      hardware: 'Nube xAI / SpaceXSI',
+      bestFor: 'Salto gigante sobre Grok 4.7 en código y trabajo intelectual (60 en Artificial Analysis vs 34 de Grok 4.7).'
+    },
+    skills: ['analytic', 'coding', 'multimodal', 'science', 'agents'],
+    eraRivalIds: ['gpt-6-3-astra', 'claude-opus-5-6', 'gemini-4-carbon', 'deepseek-v4', 'qwen-4-ecosystem'],
+    surpassedByIds: ['claude-opus-5-6', 'gpt-6-3-astra'],
+    inDevelopmentSummary: 'Lanzado en beta cerrada el 31 de diciembre de 2026 tras entrenarse en Colossus 2: dio un salto masivo respecto a Grok 4.7 (60 vs 34 en Artificial Analysis).',
+    capabilitySummary: 'Coloca a xAI justo entre GPT-6.3 Astra (61) y Gemini 4 Neon (59), a solo 5 puntos de Claude Opus 5.6 (65.2), aunque aún requiere aprobación beta y no tiene fecha de apertura total.',
+    whatItDoesNow: 'Disponible solo para equipos aprobados en beta cerrada; xAI indica "próximamente" para el plan Ultra de $200/mes mientras el público general sigue en Grok 4.7.',
+    contemporaries: 'Compite directamente en el cierre 2026 / inicio 2027 contra Claude Opus 5.6, GPT-6.3 Astra y Gemini 4 Carbon/Neon.',
+    hallucinationLevel: 'Baja',
+    metrics: { logicReasoning: 96, hallucinationControl: 91, codingFullstack: 96, scientificAnalysis: 94, agenticAutonomy: 94 },
+    realWorldCapabilities: {
+      programming: 'Gran salto en ingeniería de software compleja y resolución autónoma de repositorios.',
+      scienceAndDocs: 'Análisis técnico y cuantitativo a nivel de frontera estadounidense.'
+    },
+    specs: { context: '256K+', costOrVram: 'Beta cerrada · Plan Ultra $200/mes próximamente', ecosystem: 'Propietario · xAI' }
+  },
+  {
+    id: 'openai-gpt-oss',
+    name: 'OpenAI gpt-oss-120b & gpt-oss-20b',
+    provider: 'OpenAI (Open Weight)',
+    family: 'OpenAI',
+    logoKey: 'openai',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'open-weight',
+    licenseLabel: 'Open Source (Apache 2.0 · PC)',
+    localRunnable: true,
+    localNote: 'gpt-oss-20b (3.6B activos) corre en PC 16 GB · 120b en 1 GPU de 80 GB',
+    eraId: 'era-4',
+    releaseDate: '5 Ago 2025',
+    phaseDuration: 'Activo (estándar abierto de OpenAI)',
+    status: 'Activo',
+    isReasoning: true,
+    modality: {
+      isMultimodal: false,
+      label: 'Especializado en Razonamiento, Código y Agentes (Texto)',
+      supports: ['Razonamiento', 'Código', 'Llamada de herramientas', 'Apache 2.0']
+    },
+    pcDownload: {
+      available: true,
+      params: '120b: 117B MoE (5.1B activos) · 20b: 21B MoE (3.6B activos)',
+      fp16Size: '~234 GB (120b) · ~42 GB (20b)',
+      compressedQ4Size: '~65 GB MXFP4 (120b en 1×H100 80 GB) · ~13 GB MXFP4/Q4 (20b en PC 16 GB)',
+      compressionNote: 'Post-entrenado nativamente con cuantización MXFP4 de OpenAI bajo licencia permisiva Apache 2.0.',
+      hardware: 'Laptop/PC 16 GB RAM (20b) · 1×GPU 80 GB o Mac 96 GB (120b)',
+      bestFor: 'Correr razonamiento oficial de OpenAI 100% local en PC sin pagar API y con licencia comercial Apache 2.0.'
+    },
+    skills: ['analytic', 'coding', 'local-pc', 'agents'],
+    eraRivalIds: ['deepseek-r1', 'llama-4', 'qwen-3-coder', 'mistral-large-4-v5'],
+    surpassedByIds: ['qwen-4-ecosystem', 'deepseek-v4', 'gpt-6-3-astra', 'claude-opus-5-6'],
+    inDevelopmentSummary: 'Histórico regreso de OpenAI a los pesos abiertos (licencia Apache 2.0) con dos modelos MoE de razonamiento optimizados en MXFP4.',
+    capabilitySummary: 'gpt-oss-20b entrega razonamiento sorprendente en una PC doméstica de 16 GB; gpt-oss-120b ofrece calidad de producción en una sola GPU de 80 GB.',
+    whatItDoesNow: 'Muy usado en Ollama y LM Studio por desarrolladores que quieren pesos abiertos de origen estadounidense con licencia Apache 2.0.',
+    contemporaries: 'Compitió contra DeepSeek-R1, Qwen 3, Llama 4 y Mistral en el segmento abierto.',
+    hallucinationLevel: 'Baja-Media',
+    metrics: { logicReasoning: 88, hallucinationControl: 83, codingFullstack: 87, scientificAnalysis: 86, agenticAutonomy: 86 },
+    realWorldCapabilities: {
+      programming: 'Generación local de APIs, SQL, scripts y agentes de código offline.',
+      scienceAndDocs: 'Razonamiento paso a paso sobre documentos técnicos confidenciales en local.'
+    },
+    specs: { context: '128K', costOrVram: 'Gratis (Apache 2.0) · ~13 GB (20b) / ~65 GB (120b)', ecosystem: 'Hugging Face · Ollama · LM Studio' }
+  },
+  {
+    id: 'microsoft-phi-4',
+    name: 'Microsoft Phi-4 (14B)',
+    provider: 'Microsoft Research',
+    family: 'Open Source EE.UU.',
+    logoKey: 'huggingface',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'open-weight',
+    licenseLabel: 'Open Source (Licencia MIT · PC)',
+    localRunnable: true,
+    localNote: 'Corre fluido en laptops sin GPU dedicada (~8.5 GB Q4)',
+    eraId: 'era-3',
+    releaseDate: 'Dic 2024 – 2026',
+    phaseDuration: 'Activo (referente SLM en laptops)',
+    status: 'Activo',
+    isReasoning: true,
+    modality: {
+      isMultimodal: false,
+      label: 'Especializado Compacto (Texto, Matemáticas y Lógica)',
+      supports: ['Matemáticas', 'Lógica', 'Código local', 'Licencia MIT']
+    },
+    pcDownload: {
+      available: true,
+      params: '14B (Denso compacto)',
+      fp16Size: '~28 GB (FP16 sin comprimir)',
+      compressedQ4Size: '~8.5 GB (GGUF Q4_K_M) · ~15 GB (Q8_0)',
+      compressionNote: 'Entrenado con datos sintéticos de altísima calidad; en Q4 (~8.5 GB) cabe en casi cualquier PC moderna.',
+      hardware: 'Laptop 16 GB RAM o GPU de 12 GB (RTX 3060/4070)',
+      bestFor: 'Razonamiento lógico y código en laptops modestas sin internet.'
+    },
+    skills: ['analytic', 'coding', 'local-pc'],
+    eraRivalIds: ['gemma-4-local', 'mistral-7b-llama2', 'openai-gpt-oss'],
+    surpassedByIds: ['qwen-4-ecosystem', 'gemma-4-local', 'openai-gpt-oss', 'deepseek-v4'],
+    inDevelopmentSummary: 'Modelo pequeño (SLM) estadounidense entrenado con currículos sintéticos de alta densidad que rinde por encima de su tamaño en matemáticas y lógica.',
+    capabilitySummary: 'Favorito para laptops sin GPU potente: con solo ~8.5 GB comprimido ofrece respuestas limpias y rápidas bajo licencia MIT.',
+    whatItDoesNow: 'Estándar clásico en Ollama y LM Studio para equipos con poca VRAM junto a Gemma 4 (4B/12B).',
+    contemporaries: 'Compite en PC modesta contra Gemma 4 (12B) y Mistral 5 Nano.',
+    hallucinationLevel: 'Media',
+    metrics: { logicReasoning: 80, hallucinationControl: 79, codingFullstack: 78, scientificAnalysis: 80, agenticAutonomy: 70 },
+    realWorldCapabilities: {
+      programming: 'Excelente copiloto offline para Python, SQL y lógica de negocio en laptop.',
+      scienceAndDocs: 'Resolución matemática y revisión de apuntes técnicos sin conexión.'
+    },
+    specs: { context: '16K – 128K', costOrVram: 'Gratis (MIT) · ~8.5 GB comprimido (Q4)', ecosystem: 'Hugging Face · Ollama · LM Studio' }
+  },
+  {
+    id: 'ai2-olmo',
+    name: 'AI2 OLMo 2 / OLMo 3 (100% Open Source)',
+    provider: 'Allen Institute for AI (AI2)',
+    family: 'Open Source EE.UU.',
+    logoKey: 'huggingface',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'open-weight',
+    licenseLabel: '100% Open Source (Pesos + Datos + Código)',
+    localRunnable: true,
+    localNote: '7B (~4.5 GB Q4) · 13B (~8 GB Q4) · 32B (~19 GB Q4)',
+    eraId: 'era-4',
+    releaseDate: '2025 – 2026',
+    phaseDuration: 'Activo (referente transparencia total)',
+    status: 'Activo',
+    isReasoning: true,
+    modality: {
+      isMultimodal: false,
+      label: 'Texto y Ciencia Abierta (Apache 2.0 Total)',
+      supports: ['Pesos abiertos', 'Dataset abierto', 'Código de entrenamiento', 'Auditoría científica']
+    },
+    pcDownload: {
+      available: true,
+      params: '7B · 13B · 32B (Denso)',
+      fp16Size: '~14 GB (7B) · ~26 GB (13B) · ~64 GB (32B)',
+      compressedQ4Size: '~4.5 GB (7B Q4) · ~8 GB (13B Q4) · ~19 GB (32B Q4)',
+      compressionNote: 'A diferencia de los modelos solo "open-weight", OLMo libera también todo el dataset y recetas de entrenamiento bajo Apache 2.0.',
+      hardware: 'Laptop 8–16 GB (7B/13B) · GPU 24 GB (32B Q4)',
+      bestFor: 'Universidades, investigación científica reproducible y empresas que exigen transparencia legal total.'
+    },
+    skills: ['science', 'local-pc', 'analytic'],
+    eraRivalIds: ['microsoft-phi-4', 'llama-4', 'gemma-4-local'],
+    surpassedByIds: ['qwen-4-ecosystem', 'openai-gpt-oss', 'deepseek-v4'],
+    inDevelopmentSummary: 'El referente mundial de verdadera IA Open Source (no solo pesos): incluye corpus de datos, checkpoints intermedios y código Apache 2.0.',
+    capabilitySummary: 'Imprescindible en entornos académicos y regulados donde se debe auditar con qué datos exactos fue entrenado el modelo.',
+    whatItDoesNow: 'Estándar de transparencia científica en EE.UU. y Europa; corre fácil en Ollama y LM Studio.',
+    contemporaries: 'Compite por transparencia total frente a Llama 4, Gemma 4 y Qwen.',
+    hallucinationLevel: 'Media',
+    metrics: { logicReasoning: 79, hallucinationControl: 80, codingFullstack: 76, scientificAnalysis: 82, agenticAutonomy: 72 },
+    realWorldCapabilities: {
+      programming: 'Sólido para desarrollo abierto, fine-tuning reproducible y pipelines académicos.',
+      scienceAndDocs: 'Ideal para laboratorios que requieren reproducibilidad auditable.'
+    },
+    specs: { context: '32K – 64K', costOrVram: 'Gratis (Apache 2.0 Total) · 4.5 a 19 GB Q4', ecosystem: 'Hugging Face · Ollama · AI2' }
+  },
+  {
+    id: 'nvidia-nemotron',
+    name: 'NVIDIA Nemotron (Nano / Super / Ultra)',
+    provider: 'NVIDIA',
+    family: 'Open Source EE.UU.',
+    logoKey: 'huggingface',
+    region: 'us',
+    regionLabel: 'EE.UU.',
+    licenseType: 'open-weight',
+    licenseLabel: 'Open Weight Empresarial (PC / GPU)',
+    localRunnable: true,
+    localNote: 'Nano (9B: ~5.5 GB Q4) · Super (49B: ~29 GB Q4) · Ultra (253B)',
+    eraId: 'era-4',
+    releaseDate: '2025 – 2026',
+    phaseDuration: 'Activo (optimizado para GPUs RTX/H100)',
+    status: 'Activo',
+    isReasoning: true,
+    modality: {
+      isMultimodal: false,
+      label: 'Especializado en Razonamiento y Agentes Empresariales',
+      supports: ['Razonamiento on/off', 'Agentes', 'Código', 'Optimizado TensorRT/RTX']
+    },
+    pcDownload: {
+      available: true,
+      params: 'Nano 9B · Super 49B · Ultra 253B',
+      fp16Size: '~18 GB (9B) · ~98 GB (49B) · ~506 GB (253B)',
+      compressedQ4Size: '~5.5 GB (Nano Q4) · ~29 GB (Super Q4) · ~140 GB (Ultra Q4)',
+      compressionNote: 'Arquitectura podada y destilada por NVIDIA para máxima velocidad tokens/seg en GPUs RTX y servidores.',
+      hardware: 'GPU 8 GB (Nano) · GPU 32 GB / Mac 48 GB (Super) · Servidor (Ultra)',
+      bestFor: 'Agentes empresariales locales y alto rendimiento en tarjetas gráficas NVIDIA.'
+    },
+    skills: ['analytic', 'coding', 'local-pc', 'agents'],
+    eraRivalIds: ['openai-gpt-oss', 'llama-4', 'qwen-3-coder', 'mistral-large-4-v5'],
+    surpassedByIds: ['qwen-4-ecosystem', 'deepseek-v4', 'gpt-6-3-astra'],
+    inDevelopmentSummary: 'Familia open-weight de NVIDIA con interruptor de razonamiento (on/off) y destilación orientada a latencia mínima en GPUs.',
+    capabilitySummary: 'Gran rendimiento empresarial en agentes y código local, especialmente en hardware NVIDIA RTX/Data Center.',
+    whatItDoesNow: 'Muy adoptado en despliegues corporativos on-premise y estaciones de trabajo con GPU NVIDIA.',
+    contemporaries: 'Compite contra gpt-oss, Llama 4 y Qwen en despliegue local.',
+    hallucinationLevel: 'Baja',
+    metrics: { logicReasoning: 87, hallucinationControl: 85, codingFullstack: 86, scientificAnalysis: 85, agenticAutonomy: 87 },
+    realWorldCapabilities: {
+      programming: 'Agentes locales rápidos para código, pruebas y automatización DevOps.',
+      scienceAndDocs: 'Análisis técnico privado a alta velocidad en servidores internos.'
+    },
+    specs: { context: '128K', costOrVram: 'Gratis (Open Weight) · 5.5 a 29 GB Q4', ecosystem: 'Hugging Face · Ollama · NVIDIA NIM' }
+  },
+  {
+    id: 'qwen-3-coder',
+    name: 'Qwen3-Coder-30B-A3B & Qwen 3.8',
+    provider: 'Alibaba Cloud (Qwen)',
+    family: 'Qwen',
+    logoKey: 'qwen',
+    region: 'cn',
+    regionLabel: 'China',
+    licenseType: 'open-weight',
+    licenseLabel: 'Open Source (Apache 2.0 · PC)',
+    localRunnable: true,
+    localNote: '30B MoE (solo 3B activos): ~18 GB Q4, vuela en GPU de 24 GB',
+    eraId: 'era-4',
+    releaseDate: '2025 – Ago 2026',
+    phaseDuration: 'Activo (favorito coding en 1 GPU)',
+    status: 'Activo',
+    isReasoning: true,
+    modality: {
+      isMultimodal: false,
+      label: 'Especializado en Programación Agéntica (Apache 2.0)',
+      supports: ['Código Full-Stack', 'Repositorios largos', 'IDE Local', 'Apache 2.0']
+    },
+    pcDownload: {
+      available: true,
+      params: '30B MoE (3B activos) · Qwen 3.8 27B',
+      fp16Size: '~60 GB (FP16 sin comprimir)',
+      compressedQ4Size: '~18 GB (GGUF Q4_K_M) · ~32 GB (Q8_0)',
+      compressionNote: 'Uno de los modelos abiertos chinos más descargados para programar localmente en una sola GPU de 24 GB.',
+      hardware: '1×GPU 24 GB (RTX 3090/4090/5090) o Mac 32 GB RAM',
+      bestFor: 'Programación local en VS Code / Continue / Cline a máxima velocidad sin pagar suscripciones.'
+    },
+    skills: ['coding', 'local-pc', 'agents'],
+    eraRivalIds: ['openai-gpt-oss', 'deepseek-r1', 'nvidia-nemotron', 'mistral-large-4-v5'],
+    surpassedByIds: ['qwen-4-ecosystem', 'deepseek-v4', 'claude-opus-5-6', 'gpt-6-3-astra'],
+    inDevelopmentSummary: 'Revolucionó la programación local en 1 GPU doméstica activando solo 3B parámetros por token bajo licencia Apache 2.0.',
+    capabilitySummary: 'El precursor directo del fenómeno Qwen4-35B-A3B: entrega velocidad de modelo diminuto con inteligencia de modelo de 30B en código.',
+    whatItDoesNow: 'Ampliamente usado en Ollama y LM Studio; evolucionado ahora hacia Qwen4-35B-A3B.',
+    contemporaries: 'Compitió contra gpt-oss-20b, DeepSeek-R1 destilados y Mistral.',
+    hallucinationLevel: 'Baja',
+    metrics: { logicReasoning: 86, hallucinationControl: 84, codingFullstack: 91, scientificAnalysis: 83, agenticAutonomy: 88 },
+    realWorldCapabilities: {
+      programming: 'Excelente en refactorización, SQL, frontend y backend 100% offline en tu PC.',
+      scienceAndDocs: 'Scripts de análisis de datos en Python y notebooks locales.'
+    },
+    specs: { context: '256K', costOrVram: 'Gratis (Apache 2.0) · ~18 GB comprimido (Q4)', ecosystem: 'Hugging Face · Ollama · LM Studio' }
   }
 ];
