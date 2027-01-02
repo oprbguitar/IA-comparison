@@ -1,11 +1,13 @@
-import { AI_MODELS } from '../data/models.js';
+import { AI_MODELS, SUBSCRIPTION_PLANS, LOCAL_RUNNERS, getModelAccessMeta } from '../data/models.js';
 import { renderLogo } from '../data/logos.js';
 
 const FAMILY_TABS = [
   { id: 'matrix', label: 'Cuadro Maestro por Época' },
-  { id: 'openai', label: 'Linaje OpenAI (GPT → o3 → Astra)' },
-  { id: 'claude', label: 'Linaje Claude / Opus (2 → 5.6)' },
-  { id: 'o3-ref', label: 'Referencia o3 vs Open Source 2026' }
+  { id: 'open-source', label: 'Open Source (EE.UU. · China · EU)' },
+  { id: 'pricing-local', label: 'Precios, Suscripciones y Local' },
+  { id: 'openai', label: 'Linaje OpenAI' },
+  { id: 'claude', label: 'Linaje Claude / Opus' },
+  { id: 'o3-ref', label: 'Referencia o3 vs 2026' }
 ];
 
 const ERA_MATRIX_ROWS = [
@@ -208,6 +210,151 @@ export function renderO3SpotlightView(state = {}) {
           </table>
         </div>
       </section>
+    `;
+  } else if (activeTab === 'open-source') {
+    const openModels = AI_MODELS.filter((m) => m.pcDownload.available).sort(
+      (a, b) => b.metrics.logicReasoning - a.metrics.logicReasoning
+    );
+    contentHtml = `
+      <section class="spotlight-card">
+        <div class="era-summary-top" style="margin-bottom:10px">
+          <h2>Cuadro Comparativo Open Source / Pesos Abiertos (EE.UU., China y Europa)</h2>
+          <span class="era-meta-mono">${openModels.length} modelos descargables en PC</span>
+        </div>
+        <p class="model-summary" style="margin-bottom:14px">
+          Todos estos modelos tienen pesos abiertos para correr gratis en tu PC o servidor (sin suscripción mensual), con enlaces directos a <strong>Hugging Face</strong>, <strong>Ollama</strong> y <strong>LM Studio</strong>.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table responsive-table">
+            <thead>
+              <tr>
+                <th>Modelo Open Source</th>
+                <th>Origen y Licencia</th>
+                <th>Pesos PC (Q4 vs FP16)</th>
+                <th>Lógica / Código</th>
+                <th>Dónde Correrlo Local</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${openModels
+                .map((m) => {
+                  const access = getModelAccessMeta(m);
+                  return `
+                <tr>
+                  <td data-label="Modelo">
+                    <div class="table-model-cell">
+                      ${renderLogo(m.logoKey, 28)}
+                      <div>
+                        <strong>${m.name}</strong>
+                        <div class="table-sub">${m.provider} · ${m.releaseDate}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td data-label="Origen y Licencia">
+                    <strong>${m.regionLabel}</strong>
+                    <div class="table-sub">${m.licenseLabel}</div>
+                  </td>
+                  <td data-label="Pesos PC (Q4 vs FP16)">
+                    <strong>${m.pcDownload.compressedQ4Size}</strong>
+                    <div class="table-sub">FP16: ${m.pcDownload.fp16Size}</div>
+                  </td>
+                  <td data-label="Lógica / Código">
+                    <span class="era-meta-mono">Lóg ${m.metrics.logicReasoning} · Cód ${m.metrics.codingFullstack}</span>
+                    <div class="table-sub">Aluc.: ${m.hallucinationLevel}</div>
+                  </td>
+                  <td data-label="Dónde Correrlo Local">
+                    <div class="badge-row">
+                      ${access.links
+                        .map(
+                          (lk) =>
+                            `<a class="ext-link-pill" href="${lk.url}" target="_blank" rel="noopener noreferrer">↗ ${lk.label}</a>`
+                        )
+                        .join('')}
+                      <button class="btn-secondary btn-xs" type="button" data-select-explorer="${m.id}">Explorar</button>
+                    </div>
+                  </td>
+                </tr>`;
+                })
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    `;
+  } else if (activeTab === 'pricing-local') {
+    contentHtml = `
+      <div class="scenario-layout">
+        <section class="spotlight-card">
+          <div class="era-summary-top" style="margin-bottom:10px">
+            <h2>Suscripciones Mensuales y Planes de IA (Ene 2027)</h2>
+            <span class="era-meta-mono">De $0 (PC Local) a $200/mes</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table responsive-table">
+              <thead>
+                <tr>
+                  <th>Proveedor</th>
+                  <th>Suscripciones y Precios</th>
+                  <th>Qué incluye (Ene 2027)</th>
+                  <th>Enlace Oficial</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${SUBSCRIPTION_PLANS.map(
+                  (p) => `
+                  <tr>
+                    <td data-label="Proveedor">
+                      <div class="table-model-cell">
+                        ${renderLogo(p.logoKey, 28)}
+                        <strong>${p.provider}</strong>
+                      </div>
+                    </td>
+                    <td data-label="Precios"><span class="era-meta-mono">${p.tiers}</span></td>
+                    <td data-label="Qué incluye">${p.includes}</td>
+                    <td data-label="Enlace">
+                      <a class="ext-link-pill" href="${p.url}" target="_blank" rel="noopener noreferrer">↗ Ver planes</a>
+                    </td>
+                  </tr>`
+                ).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="spotlight-card">
+          <div class="era-summary-top" style="margin-bottom:10px">
+            <h2>Dónde Descargar y Correr Modelos Locales en tu PC</h2>
+            <span class="era-meta-mono">100% Gratis y Privado</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table responsive-table">
+              <thead>
+                <tr>
+                  <th>Herramienta</th>
+                  <th>Tipo</th>
+                  <th>Plataformas</th>
+                  <th>Para qué sirve</th>
+                  <th>Enlace Directo</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${LOCAL_RUNNERS.map(
+                  (r) => `
+                  <tr>
+                    <td data-label="Herramienta"><strong>${r.name}</strong></td>
+                    <td data-label="Tipo"><span class="tag tag-open">${r.type}</span></td>
+                    <td data-label="Plataformas">${r.platforms}</td>
+                    <td data-label="Para qué sirve">${r.description}</td>
+                    <td data-label="Enlace">
+                      <a class="ext-link-pill" href="${r.url}" target="_blank" rel="noopener noreferrer">↗ Abrir ${r.name}</a>
+                    </td>
+                  </tr>`
+                ).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     `;
   } else if (activeTab === 'openai') {
     contentHtml = `

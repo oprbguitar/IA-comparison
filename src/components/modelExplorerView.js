@@ -1,18 +1,19 @@
-import { AI_MODELS } from '../data/models.js';
+import { AI_MODELS, getModelAccessMeta } from '../data/models.js';
 import { AI_ERAS } from '../data/eras.js';
 import { renderLogo } from '../data/logos.js';
 import { renderMetricBar } from './timelineView.js';
 
 const COMPANY_GROUPS = [
   { id: 'Anthropic', label: 'Anthropic (Claude 2 → 4.5 / 4.6 / 4.7 / 4.8 → Opus 5.6)', logoKey: 'anthropic' },
-  { id: 'OpenAI', label: 'OpenAI (GPT-3.5 → o1 / o3 → GPT-5.4 → GPT-6.3 Astra)', logoKey: 'openai' },
+  { id: 'OpenAI', label: 'OpenAI (GPT-3.5 → o3 → gpt-oss Open → GPT-6.3 Astra)', logoKey: 'openai' },
   { id: 'Google', label: 'Google (PaLM 2 → Gemini 1.0–4 → Gemma 4 Local)', logoKey: 'google' },
-  { id: 'DeepSeek', label: 'DeepSeek (R1 MIT → V4 Pro / V4.1 Flash)', logoKey: 'deepseek' },
-  { id: 'Qwen', label: 'Alibaba Qwen (Qwen 4 Max & 35B-A3B Local)', logoKey: 'qwen' },
+  { id: 'xAI', label: 'xAI / SpaceXSI (Grok 4.7 → Grok 5 Beta)', logoKey: 'xai' },
+  { id: 'DeepSeek', label: 'DeepSeek — China (R1 MIT → V4 Pro / V4.1 Flash)', logoKey: 'deepseek' },
+  { id: 'Qwen', label: 'Alibaba Qwen — China (Qwen3-Coder → Qwen 4 Local)', logoKey: 'qwen' },
+  { id: 'Open Source EE.UU.', label: 'Open Source EE.UU. (Phi-4 · AI2 OLMo · NVIDIA Nemotron)', logoKey: 'huggingface' },
+  { id: 'Meta', label: 'Meta Llama — EE.UU. (Llama 3.1 → Llama 4)', logoKey: 'meta' },
   { id: 'Mistral / Meta', label: 'Mistral AI — Europa (7B → Large 4 / Mistral 5)', logoKey: 'mistral' },
-  { id: 'Meta', label: 'Meta Llama (Llama 3.1 → Llama 4)', logoKey: 'meta' },
-  { id: 'xAI', label: 'xAI (Grok 4.7)', logoKey: 'xai' },
-  { id: 'China Open', label: 'Otros China (GLM-5.4, Kimi K3.1, MiniMax-M2.7)', logoKey: 'kimi' }
+  { id: 'China Open', label: 'Otros China (GLM-5.4 · Kimi K3.1 · MiniMax-M2.7)', logoKey: 'kimi' }
 ];
 
 function getModelById(id) {
@@ -270,6 +271,31 @@ export function renderModelExplorerView(state) {
           <p style="margin-top:6px;font-size:12.5px;color:var(--color-muted-text)">${selected.pcDownload.compressionNote} <strong>Uso ideal:</strong> ${selected.pcDownload.bestFor}</p>
         </div>
       </div>
+
+      <!-- Precios, Suscripciones y Enlaces donde correrlo -->
+      ${(() => {
+        const access = getModelAccessMeta(selected);
+        return `
+        <div class="explorer-info-box" style="margin-top:12px">
+          <strong>Precios, Suscripciones y Dónde Correrlo</strong>
+          <div class="pc-spec-grid" style="margin-bottom:8px">
+            <div><span class="table-sub">Precio API / Peso:</span> <strong>${access.apiPrice}</strong></div>
+            <div><span class="table-sub">Suscripción / Acceso:</span> <strong>${access.subscription}</strong></div>
+          </div>
+          ${
+            access.links.length
+              ? `<div class="badge-row">
+                  ${access.links
+                    .map(
+                      (lk) =>
+                        `<a class="ext-link-pill" href="${lk.url}" target="_blank" rel="noopener noreferrer">↗ ${lk.label}</a>`
+                    )
+                    .join('')}
+                </div>`
+              : ''
+          }
+        </div>`;
+      })()}
 
       <!-- Métricas y usos reales -->
       <div class="explorer-info-grid" style="margin-top:12px">
